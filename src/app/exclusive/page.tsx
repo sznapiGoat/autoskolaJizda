@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Check, ArrowRight, Star } from "lucide-react";
 import { LANGUAGES, PRICING_TIERS } from "@/lib/data";
@@ -46,41 +47,61 @@ export default function ExclusivePage() {
           }}
         />
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <FadeIn direction="up" className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 bg-[#f0fdf4] border border-[#bbf7d0] text-[#065f46] text-sm font-semibold px-3 py-1.5 rounded-full mb-6">
-              <Star size={12} className="fill-[#047857] text-[#047857]" aria-hidden="true" />
-              Výlučná specialita Autoškoly Jízda
-            </div>
-            <h1
-              id="exclusive-heading"
-              className="text-4xl sm:text-5xl font-bold text-[#111827] tracking-tight leading-[1.1] mb-6"
-            >
-              Výcvik v{" "}
-              <span className="text-[#047857]">cizím jazyce</span>
-            </h1>
-            <p className="text-[1.125rem] text-[#4b5563] leading-relaxed mb-8 max-w-2xl">
-              Jediná autoškola v Rakovníku specializovaná na řidiče-cizince. Zajistíme
-              certifikovaného tlumočníka pro celý průběh výcviku i při zkouškách na magistrátu.
-            </p>
-            <div className="flex flex-wrap gap-2 mb-8">
-              {LANGUAGES.map((lang) => (
-                <span
-                  key={lang.code}
-                  className="inline-flex items-center gap-1.5 bg-[#f0fdf4] border border-[#bbf7d0] text-[#065f46] text-sm font-semibold px-3 py-1.5 rounded-full"
-                >
-                  <span aria-hidden="true">{lang.flag}</span>
-                  {lang.name}
-                </span>
-              ))}
-            </div>
-            <Link
-              href="/kontakt"
-              className="group inline-flex items-center gap-2 bg-[#047857] text-white text-[1rem] font-semibold px-7 py-3.5 rounded-md hover:bg-[#065f46] transition-all hover:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2"
-            >
-              Mám zájem
-              <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          </FadeIn>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <FadeIn direction="up">
+              <div className="inline-flex items-center gap-2 bg-[#f0fdf4] border border-[#bbf7d0] text-[#065f46] text-sm font-semibold px-3 py-1.5 rounded-full mb-6">
+                <Star size={12} className="fill-[#047857] text-[#047857]" aria-hidden="true" />
+                Výlučná specialita Autoškoly Jízda
+              </div>
+              <h1
+                id="exclusive-heading"
+                className="text-4xl sm:text-5xl font-bold text-[#111827] tracking-tight leading-[1.1] mb-6"
+              >
+                Výcvik v{" "}
+                <span className="font-serif italic font-normal text-[#047857]">cizím jazyce</span>
+              </h1>
+              <p className="text-[1.125rem] text-[#4b5563] leading-relaxed mb-8 max-w-md">
+                Jediná autoškola v Rakovníku specializovaná na řidiče-cizince. Zajistíme
+                certifikovaného tlumočníka pro celý průběh výcviku i při zkouškách na magistrátu.
+              </p>
+              <div className="flex flex-wrap gap-2 mb-8">
+                {LANGUAGES.map((lang) => (
+                  <span
+                    key={lang.code}
+                    className="inline-flex items-center gap-1.5 bg-[#f0fdf4] border border-[#bbf7d0] text-[#065f46] text-sm font-semibold px-3 py-1.5 rounded-full"
+                  >
+                    <span aria-hidden="true">{lang.flag}</span>
+                    {lang.name}
+                  </span>
+                ))}
+              </div>
+              <Link
+                href="/kontakt"
+                className="group inline-flex items-center gap-2 bg-[#047857] text-white text-[1rem] font-semibold px-7 py-3.5 rounded-md hover:bg-[#065f46] transition-all hover:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2"
+              >
+                Mám zájem
+                <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </FadeIn>
+
+            <FadeIn direction="right" className="relative">
+              <div className="relative overflow-hidden rounded-2xl shadow-2xl">
+                <Image
+                  src="/images/stock-instruktor.jpg"
+                  alt="Instruktor autoškoly s tlumočením provází žákyni z cizojazyčného kurzu za volantem"
+                  width={1600}
+                  height={1067}
+                  className="w-full h-auto object-cover"
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 560px"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-2xl"
+                />
+              </div>
+            </FadeIn>
+          </div>
         </div>
       </section>
 

@@ -52,7 +52,10 @@ export default function HeroSection() {
                 {[
                   "Řidičský průkaz",
                   <>
-                    <span className="text-[#047857]">s jistotou</span> v Rakovníku.
+                    <span className="font-serif italic font-normal text-[#047857] tracking-[-0.01em]">
+                      s jistotou
+                    </span>{" "}
+                    v Rakovníku.
                   </>,
                 ]}
               </RevealLines>

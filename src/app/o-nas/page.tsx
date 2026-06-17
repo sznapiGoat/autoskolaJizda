@@ -180,6 +180,51 @@ export default function ONasPage() {
         </div>
       </section>
 
+      {/* Classroom gallery */}
+      <section className="bg-[#f9fafb] py-20 sm:py-24" aria-labelledby="ucebna-heading">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <FadeIn direction="up" className="max-w-2xl mb-12">
+            <p className="text-sm font-semibold text-[#047857] uppercase tracking-widest mb-3">
+              Naše zázemí
+            </p>
+            <h2
+              id="ucebna-heading"
+              className="text-3xl sm:text-4xl font-bold text-[#111827] mb-4"
+            >
+              Moderní učebna v centru Rakovníku
+            </h2>
+            <p className="text-[#6b7280] leading-relaxed">
+              Teorie probíhá v příjemné, plně vybavené učebně s velkoplošnou obrazovkou.
+              Učební materiály, občerstvení i káva jsou pro vás samozřejmostí.
+            </p>
+          </FadeIn>
+          <StaggerContainer staggerDelay={0.12} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {[
+              {
+                src: "/images/ucebna-1.jpg",
+                alt: "Učebna Autoškoly Jízda v Rakovníku — stůl pro výuku teorie, velkoplošná obrazovka a občerstvení",
+              },
+              {
+                src: "/images/ucebna-2.jpg",
+                alt: "Detail učebny — výukové materiály a občerstvení připravené na stole pro žáky",
+              },
+            ].map((photo) => (
+              <StaggerItem key={photo.src}>
+                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg border border-[#e5e7eb]">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 600px"
+                  />
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+        </div>
+      </section>
+
       {/* Ratings stats */}
       <section className="bg-[#047857] py-16 sm:py-20" aria-label="Statistiky hodnocení">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

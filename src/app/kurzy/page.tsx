@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { FileText, GraduationCap, Car, ClipboardCheck } from "lucide-react";
+import { FileText, GraduationCap, Car, ClipboardCheck, ArrowRight } from "lucide-react";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/FadeIn";
 
 export const metadata: Metadata = {
@@ -69,20 +70,52 @@ export default function KurzyPage() {
   return (
     <main id="main-content">
       {/* Header */}
-      <section className="bg-white pt-24 pb-16" aria-labelledby="kurzy-heading">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <FadeIn direction="up">
-            <h1
-              id="kurzy-heading"
-              className="text-3xl sm:text-4xl font-bold text-[#111827] mb-4"
-            >
-              Kurzy
-            </h1>
-            <p className="text-[1.0625rem] text-[#4b5563] leading-relaxed max-w-2xl">
-              Nabízíme kurzy řidičských průkazů skupiny B, výuku v cizích jazycích, L17 mentoring
-              a kondiční jízdy. Výcvik probíhá v Rakovníku a okolí.
-            </p>
-          </FadeIn>
+      <section className="bg-white pt-24 pb-16 sm:pb-20" aria-labelledby="kurzy-heading">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <FadeIn direction="up">
+              <p className="text-sm font-semibold text-[#047857] uppercase tracking-widest mb-3">
+                Naše nabídka
+              </p>
+              <h1
+                id="kurzy-heading"
+                className="text-4xl sm:text-5xl font-bold text-[#111827] tracking-tight leading-[1.08] mb-5"
+              >
+                Kurzy řidičských{" "}
+                <span className="font-serif italic font-normal text-[#047857]">průkazů</span>
+              </h1>
+              <p className="text-[1.0625rem] text-[#4b5563] leading-relaxed mb-8 max-w-md">
+                Nabízíme kurzy skupiny B, výuku v cizích jazycích, L17 mentoring
+                a kondiční jízdy. Výcvik probíhá v Rakovníku a okolí — vlastním tempem,
+                s klidným instruktorem.
+              </p>
+              <Link
+                href="/kontakt"
+                className="group inline-flex items-center gap-2 bg-[#047857] text-white text-[1rem] font-semibold px-7 py-3.5 rounded-lg shadow-sm hover:bg-[#065f46] hover:shadow-md transition-all hover:gap-3"
+              >
+                Zapsat se do kurzu
+                <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </FadeIn>
+
+            <FadeIn direction="right" className="relative">
+              <div className="relative overflow-hidden rounded-2xl shadow-2xl">
+                <Image
+                  src="/images/stock-zacatek.jpg"
+                  alt="Usměvavá žákyně autoškoly za volantem během výcvikové jízdy"
+                  width={1600}
+                  height={1067}
+                  className="w-full h-auto object-cover"
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 560px"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-2xl"
+                />
+              </div>
+            </FadeIn>
+          </div>
         </div>
       </section>
 
