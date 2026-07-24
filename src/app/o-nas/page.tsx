@@ -180,33 +180,33 @@ export default function ONasPage() {
         </div>
       </section>
 
-      {/* Classroom gallery */}
-      <section className="bg-[#f9fafb] py-20 sm:py-24" aria-labelledby="ucebna-heading">
+      {/* Gallery */}
+      <section className="bg-[#f9fafb] py-20 sm:py-24" aria-labelledby="galerie-heading">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn direction="up" className="max-w-2xl mb-12">
             <p className="text-sm font-semibold text-[#047857] uppercase tracking-widest mb-3">
-              Naše zázemí
+              Naše výuka
             </p>
             <h2
-              id="ucebna-heading"
+              id="galerie-heading"
               className="text-3xl sm:text-4xl font-bold text-[#111827] mb-4"
             >
-              Moderní učebna v centru Rakovníku
+              Jak u nás probíhá výcvik
             </h2>
             <p className="text-[#6b7280] leading-relaxed">
-              Teorie probíhá v příjemné, plně vybavené učebně s velkoplošnou obrazovkou.
-              Učební materiály, občerstvení i káva jsou pro vás samozřejmostí.
+              Od prvních metrů za volantem až po samostatnou jízdu vás vede trpělivý
+              instruktor. Klademe důraz na klidnou atmosféru a individuální přístup.
             </p>
           </FadeIn>
           <StaggerContainer staggerDelay={0.12} className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
               {
-                src: "/images/ucebna-1.jpg",
-                alt: "Učebna Autoškoly Jízda v Rakovníku — stůl pro výuku teorie, velkoplošná obrazovka a občerstvení",
+                src: "/images/stock-instruktor.jpg",
+                alt: "Instruktor Autoškoly Jízda vysvětluje žákovi ovládání vozidla",
               },
               {
-                src: "/images/ucebna-2.jpg",
-                alt: "Detail učebny — výukové materiály a občerstvení připravené na stole pro žáky",
+                src: "/images/stock-rizeni.jpg",
+                alt: "Žák za volantem během praktické jízdy s autoškolou",
               },
             ].map((photo) => (
               <StaggerItem key={photo.src}>
