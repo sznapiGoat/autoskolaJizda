@@ -536,7 +536,7 @@ export const RESOURCES_EXTERNAL = [
   {
     id: "besip",
     label: "BESIP: bezpečnost silničního provozu",
-    description: "Officiální portál Ministerstva dopravy o bezpečnosti",
+    description: "Oficiální portál Ministerstva dopravy o bezpečnosti",
     href: "https://besip.cz/",
   },
   {

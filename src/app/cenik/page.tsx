@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AlertCircle, CheckCircle2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
+  SITE,
   PRICING_TIERS,
   MUNICIPALITY_FEES,
   CANCELLATION_POLICY,
@@ -9,11 +10,14 @@ import {
   KONDICE_FEES,
 } from "@/lib/data";
 import { FadeIn } from "@/components/ui/FadeIn";
+import PageHero, { buttonPrimary } from "@/components/sections/PageHero";
+import ReadyToDriveSection from "@/components/sections/ReadyToDriveSection";
+import { cz } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Ceník",
   description:
-    "Ceník kurzů Autoškoly Jízda Rakovník. Kurz skupiny B od 17 000 Kč, výuka v cizím jazyce od 40 000 Kč. Správní poplatky a podmínky storna.",
+    "Ceník kurzů Autoškoly Jízda Rakovník. Kurz skupiny B od 17 000 Kč, výuka v cizím jazyce od 40 000 Kč, kondiční jízdy od 800 Kč. Správní poplatky a podmínky zrušení jízdy.",
 };
 
 function formatPrice(price: number) {
@@ -24,191 +28,176 @@ function formatPrice(price: number) {
   }).format(price);
 }
 
+type Row = { name: string; note?: string; price: string; href?: string };
+
+const GROUPS: { id: string; title: string; rows: Row[] }[] = [
+  {
+    id: "skupina-b",
+    title: "Kurz skupiny B",
+    rows: PRICING_TIERS.filter((t) => t.id === "basic" || t.id === "standard").map((t) => ({
+      name: t.name,
+      note: t.description,
+      price: formatPrice(t.price),
+    })),
+  },
+  {
+    id: "cizi-jazyk",
+    title: "Výuka v cizím jazyce",
+    rows: PRICING_TIERS.filter((t) => t.id === "exclusive" || t.id === "vip").map((t) => ({
+      name: t.name,
+      note: t.description,
+      price: formatPrice(t.price),
+      href: "/exclusive",
+    })),
+  },
+  {
+    id: "kondicni",
+    title: "Kondiční jízdy",
+    rows: KONDICE_FEES.map((k) => ({ name: k.duration, price: k.price })),
+  },
+  {
+    id: "dalsi",
+    title: "Další služby",
+    rows: [
+      ...CONDITIONAL_FEES.map((f) => ({ name: f.item, note: f.note, price: f.price })),
+      {
+        name: "Výcvik mentora: teoretická příprava",
+        note: "Podle počtu hodin, které si zvolíte.",
+        price: "dle dohody",
+      },
+      { name: "Výcvik mentora: výcviková jízda se žákem", price: "2 000 Kč" },
+    ],
+  },
+];
+
+function PriceGroup({ id, title, rows }: { id: string; title: string; rows: Row[] }) {
+  return (
+    <FadeIn direction="up" className="scroll-mt-28">
+      <section id={id} aria-labelledby={`${id}-heading`}>
+        <h2 id={`${id}-heading`} className="mb-2 text-2xl font-bold tracking-tight text-[#111827] sm:text-3xl">
+          {title}
+        </h2>
+        <dl className="divide-y divide-[#e5e7eb]">
+          {rows.map((row) => (
+            <div key={row.name} className="flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+              <dt>
+                <span className="text-lg font-semibold text-[#111827]">
+                  {row.href ? (
+                    <Link href={row.href} className="hover:text-[#047857]">
+                      {row.name}
+                    </Link>
+                  ) : (
+                    row.name
+                  )}
+                </span>
+                {row.note && (
+                  <span className="mt-1 block max-w-md text-[0.9375rem] leading-relaxed text-[#4b5563]">
+                    {cz(row.note)}
+                  </span>
+                )}
+              </dt>
+              <dd className="shrink-0 whitespace-nowrap text-2xl font-extrabold tracking-tight text-[#111827]">
+                {row.price}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </FadeIn>
+  );
+}
+
 export default function CenikPage() {
   return (
-    <main id="main-content" className="bg-white">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-24">
+    <main id="main-content">
+      <PageHero
+        id="cenik-heading"
+        title="Ceník"
+        lead={cz(
+          "Všechny ceny jsou včetně DPH. Učební materiály v hodnotě cca 500 Kč jsou součástí každého kurzu."
+        )}
+        className="pb-10 sm:pb-12"
+      />
 
-        {/* Page title */}
-        <FadeIn direction="up" className="mb-12">
-          <h1 className="text-3xl font-bold text-[#111827] mb-2">Ceník</h1>
-          <p className="text-[#6b7280] text-[0.9375rem]">
-            Všechny ceny jsou uvedeny včetně DPH. Učební materiály (cca 500 Kč) jsou součástí
-            každého kurzu. Správní poplatky se hradí přímo na magistrátu.
-          </p>
-        </FadeIn>
+      <section className="bg-white pb-20 sm:pb-28" aria-label="Ceny kurzů a služeb">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+          <div className="flex flex-col gap-14 lg:col-span-8">
+            {GROUPS.map((g) => (
+              <PriceGroup key={g.id} {...g} />
+            ))}
+          </div>
 
-        {/* Kurzy skupiny B */}
-        <FadeIn direction="up" className="mb-10">
-          <h2 className="text-lg font-semibold text-[#111827] mb-4 pb-2 border-b border-[#e5e7eb]">
-            Kurzy skupiny B
-          </h2>
-          <table className="w-full text-sm" aria-label="Ceník kurzů skupiny B">
-            <thead>
-              <tr>
-                <th scope="col" className="text-left font-semibold text-[#374151] pb-2 pr-4">Kurz</th>
-                <th scope="col" className="text-left font-semibold text-[#374151] pb-2 pr-4">Cena</th>
-                <th scope="col" className="text-left font-semibold text-[#374151] pb-2">Popis</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#f3f4f6]">
-              {PRICING_TIERS.filter((t) => t.id === "basic" || t.id === "standard").map((tier) => (
-                <tr key={tier.id}>
-                  <td className="py-3 pr-4 font-medium text-[#111827] align-top whitespace-nowrap">
-                    {tier.name}
-                  </td>
-                  <td className="py-3 pr-4 text-[#111827] font-semibold align-top whitespace-nowrap">
-                    {formatPrice(tier.price)}
-                  </td>
-                  <td className="py-3 text-[#6b7280] align-top leading-relaxed">
-                    {tier.description}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="mt-3 text-xs text-[#6b7280]">
-            Záloha 3 000 Kč splatná při podpisu smlouvy. Zbytek před zahájením výcviku nebo ve splátkách po dohodě.{" "}
-            <Link href="/kurzy" className="text-[#047857] hover:underline">Detail kurzů →</Link>
-          </p>
-        </FadeIn>
+          <aside className="lg:col-span-4" aria-labelledby="platba-heading">
+            <FadeIn direction="up" className="lg:sticky lg:top-28">
+              <div className="rounded-2xl bg-[#f0fdf4] p-7">
+                <h2 id="platba-heading" className="mb-4 text-xl font-bold text-[#111827]">
+                  Jak se platí
+                </h2>
+                <ul className="flex flex-col gap-3 text-[0.9375rem] leading-relaxed text-[#374151]">
+                  <li>{cz("Záloha 3 000 Kč při podpisu smlouvy.")}</li>
+                  <li>{cz("Zbytek před zahájením výcviku, nebo ve splátkách po dohodě.")}</li>
+                  <li>
+                    Hotově nebo převodem na účet{" "}
+                    <span className="whitespace-nowrap font-semibold text-[#111827]">{SITE.bankAccount}</span>{" "}
+                    ({SITE.bankName}).
+                  </li>
+                </ul>
+                <Link href="/kontakt" className={`${buttonPrimary} mt-7 w-full`}>
+                  Chci začít jezdit
+                  <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </div>
+            </FadeIn>
+          </aside>
+        </div>
+      </section>
 
-        {/* Kurzy v cizím jazyce */}
-        <FadeIn direction="up" className="mb-10">
-          <h2 className="text-lg font-semibold text-[#111827] mb-4 pb-2 border-b border-[#e5e7eb]">
-            Výuka v cizím jazyce
-          </h2>
-          <table className="w-full text-sm" aria-label="Ceník kurzů v cizím jazyce">
-            <thead>
-              <tr>
-                <th scope="col" className="text-left font-semibold text-[#374151] pb-2 pr-4">Kurz</th>
-                <th scope="col" className="text-left font-semibold text-[#374151] pb-2 pr-4">Cena</th>
-                <th scope="col" className="text-left font-semibold text-[#374151] pb-2">Popis</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#f3f4f6]">
-              {PRICING_TIERS.filter((t) => t.id === "exclusive" || t.id === "vip").map((tier) => (
-                <tr key={tier.id}>
-                  <td className="py-3 pr-4 font-medium text-[#111827] align-top whitespace-nowrap">
-                    {tier.name}
-                  </td>
-                  <td className="py-3 pr-4 text-[#111827] font-semibold align-top whitespace-nowrap">
-                    {formatPrice(tier.price)}
-                  </td>
-                  <td className="py-3 text-[#6b7280] align-top leading-relaxed">
-                    {tier.description}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="mt-3 text-xs text-[#6b7280]">
-            Arabština, vietnamština, ruština, angličtina a čínština. Tlumočník zajištěn v ceně.{" "}
-            <Link href="/exclusive" className="text-[#047857] hover:underline">Více informací →</Link>
-          </p>
-        </FadeIn>
-
-        {/* Vrácení ŘP */}
-        <FadeIn direction="up" className="mb-10">
-          <h2 className="text-lg font-semibold text-[#111827] mb-4 pb-2 border-b border-[#e5e7eb]">
-            Vrácení řidičského průkazu
-          </h2>
-          <table className="w-full text-sm" aria-label="Ceník vrácení ŘP">
-            <tbody className="divide-y divide-[#f3f4f6]">
-              {CONDITIONAL_FEES.map((fee) => (
-                <tr key={fee.item}>
-                  <td className="py-3 pr-4 text-[#374151] align-top">{fee.item}</td>
-                  <td className="py-3 pr-4 font-semibold text-[#111827] align-top whitespace-nowrap">
-                    {fee.price}
-                  </td>
-                  {fee.note && (
-                    <td className="py-3 text-[#6b7280] text-xs align-top">{fee.note}</td>
-                  )}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </FadeIn>
-
-        {/* Kondiční jízdy */}
-        <FadeIn direction="up" className="mb-10">
-          <h2 className="text-lg font-semibold text-[#111827] mb-4 pb-2 border-b border-[#e5e7eb]">
-            Kondiční jízdy
-          </h2>
-          <table className="w-full text-sm" aria-label="Ceník kondičních jízd">
-            <tbody className="divide-y divide-[#f3f4f6]">
-              {KONDICE_FEES.map((k) => (
-                <tr key={k.duration}>
-                  <td className="py-3 pr-4 text-[#374151]">{k.duration}</td>
-                  <td className="py-3 font-semibold text-[#111827]">{k.price}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </FadeIn>
-
-        {/* Správní poplatky */}
-        <FadeIn direction="up" className="mb-10">
-          <h2 className="text-lg font-semibold text-[#111827] mb-2 pb-2 border-b border-[#e5e7eb]">
-            Správní poplatky (magistrát)
-          </h2>
-          <p className="text-xs text-[#6b7280] mb-4">
-            Níže uvedené poplatky se hradí přímo na příslušném magistrátu. Nejsou součástí ceny kurzu.
-          </p>
-          <table className="w-full text-sm" aria-label="Přehled správních poplatků">
-            <tbody className="divide-y divide-[#f3f4f6]">
+      {/* Fees paid outside the school + cancellation rules */}
+      <section className="bg-[#f9fafb] py-20 sm:py-24" aria-label="Poplatky a podmínky">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+          <FadeIn direction="up">
+            <h2 className="text-2xl font-bold tracking-tight text-[#111827] sm:text-3xl">
+              Správní poplatky
+            </h2>
+            <p className="mt-3 text-[0.9375rem] leading-relaxed text-[#4b5563]">
+              {cz("Platí se přímo na magistrátu, nejsou součástí ceny kurzu. Sazby se mohou změnit podle platných předpisů.")}
+            </p>
+            <dl className="mt-6 divide-y divide-[#e5e7eb]">
               {MUNICIPALITY_FEES.map((fee) => (
-                <tr key={fee.item}>
-                  <td className="py-3 pr-4 text-[#374151]">{fee.item}</td>
-                  <td className="py-3 font-semibold text-[#111827] whitespace-nowrap">{fee.amount}</td>
-                </tr>
+                <div key={fee.item} className="flex items-baseline justify-between gap-6 py-3.5">
+                  <dt className="text-[0.9375rem] text-[#374151]">{fee.item}</dt>
+                  <dd className="whitespace-nowrap font-semibold text-[#111827]">{fee.amount}</dd>
+                </div>
               ))}
-            </tbody>
-          </table>
-          <p className="mt-2 text-xs text-[#6b7280]">
-            Sazby poplatků se mohou měnit na základě platných vyhlášek.
-          </p>
-        </FadeIn>
+            </dl>
+          </FadeIn>
 
-        {/* Podmínky storna */}
-        <FadeIn direction="up" className="mb-10">
-          <h2 className="text-lg font-semibold text-[#111827] mb-4 pb-2 border-b border-[#e5e7eb]">
-            Podmínky zrušení jízdy
-          </h2>
-          <ul className="flex flex-col gap-2.5">
-            {CANCELLATION_POLICY.map((rule) => {
-              const ok = rule.color === "green";
-              return (
-                <li key={rule.condition} className="flex items-start gap-3 text-sm">
-                  {ok ? (
-                    <CheckCircle2 size={15} className="text-[#047857] mt-0.5 shrink-0" aria-hidden="true" />
-                  ) : (
-                    <AlertCircle size={15} className="text-[#dc2626] mt-0.5 shrink-0" aria-hidden="true" />
-                  )}
-                  <div>
-                    <span className="text-[#374151]">{rule.condition}: </span>
-                    <span className={`font-semibold ${ok ? "text-[#047857]" : "text-[#dc2626]"}`}>
-                      {rule.consequence}
-                    </span>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </FadeIn>
+          <FadeIn direction="up" delay={0.1}>
+            <h2 className="text-2xl font-bold tracking-tight text-[#111827] sm:text-3xl">
+              Zrušení jízdy
+            </h2>
+            <p className="mt-3 text-[0.9375rem] leading-relaxed text-[#4b5563]">
+              {cz("Jízdu zrušíte bez poplatku, když dáte vědět alespoň 24 hodin předem.")}
+            </p>
+            <dl className="mt-6 divide-y divide-[#e5e7eb]">
+              {CANCELLATION_POLICY.map((rule) => (
+                <div key={rule.condition} className="flex items-baseline justify-between gap-6 py-3.5">
+                  <dt className="text-[0.9375rem] text-[#374151]">{rule.condition}</dt>
+                  <dd
+                    className={`whitespace-nowrap text-right font-semibold ${
+                      rule.color === "green" ? "text-[#047857]" : "text-[#111827]"
+                    }`}
+                  >
+                    {rule.consequence}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </FadeIn>
+        </div>
+      </section>
 
-        {/* Platba */}
-        <FadeIn direction="up">
-          <h2 className="text-lg font-semibold text-[#111827] mb-3 pb-2 border-b border-[#e5e7eb]">
-            Způsob platby
-          </h2>
-          <p className="text-sm text-[#374151] leading-relaxed">
-            Hotově nebo bankovním převodem na účet <span className="font-semibold">2801649861/2010</span> (Fio Banka).
-            Platba ve splátkách po dohodě.
-          </p>
-        </FadeIn>
-
-      </div>
+      <ReadyToDriveSection />
     </main>
   );
 }

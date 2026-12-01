@@ -1,67 +1,71 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { FileText, GraduationCap, Car, ClipboardCheck, ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/FadeIn";
+import PageHero, { buttonPrimary, buttonSecondary } from "@/components/sections/PageHero";
+import ReadyToDriveSection from "@/components/sections/ReadyToDriveSection";
+import { cz } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Kurzy",
   description:
-    "Kurzy řidičských průkazů v Autoškole Jízda Rakovník. Skupina B, L17 mentoring, kondiční jízdy, výuka v cizích jazycích.",
+    "Kurzy řidičských průkazů v Autoškole Jízda Rakovník. Skupina B, výuka v cizích jazycích, kondiční jízdy, vrácení ŘP, výcvik mentora L17 a školení řidičů referentů.",
 };
 
 const INCLUDED = [
   "Zákonný rozsah výuky a výcviku skupiny B",
-  "Výuka teorie v učebně formou přednášek",
-  "Praktické jízdy s instruktorem",
-  "Zdravotnická příprava (2 hodiny)",
+  "Teorie na učebně formou přednášek",
+  "Praktické jízdy s instruktorem ráno, odpoledne i večer",
+  "Zdravotnická příprava",
   "Učební materiály v ceně (cca 500 Kč)",
-  "Moderní klimatizované výcvikové vozidlo",
-  "Příprava na zkoušku: teorie i jízda",
+  "Moderní klimatizované vozidlo",
+  "Příprava na zkoušku z teorie i jízdy",
 ];
 
 const STEPS = [
-  {
-    Icon: FileText,
-    title: "Zápis",
-    desc: "Podpíšeme smlouvu, zaplatíte zálohu 3 000 Kč. Obdržíte učební materiály.",
-  },
-  {
-    Icon: GraduationCap,
-    title: "Teorie",
-    desc: "Přednášky v učebně. Zákonné předpisy, dopravní značky, pravidla provozu. Rozvrh sdělíme při zápisu.",
-  },
-  {
-    Icon: Car,
-    title: "Praktický výcvik",
-    desc: "Jízdy s instruktorem dle vašich možností. Termíny ráno, odpoledne i večer.",
-  },
-  {
-    Icon: ClipboardCheck,
-    title: "Zkouška",
-    desc: "Teoretická část + jízdní zkouška na magistrátu. Instruktor vás na zkoušku připraví.",
-  },
+  { title: "Zápis", desc: "Podpíšeme smlouvu, zaplatíte zálohu 3 000 Kč a dostanete učební materiály." },
+  { title: "Teorie", desc: "Přednášky na učebně: předpisy, dopravní značky, pravidla provozu. Rozvrh dostanete při zápisu." },
+  { title: "Jízdy", desc: "Výcvik s instruktorem podle vašich možností, ráno, odpoledne i večer." },
+  { title: "Zkouška", desc: "Test a jízdní zkouška na magistrátu. Instruktor vás na ni připraví." },
 ];
 
-const OTHER_COURSES = [
+// Prices as published on autoskolajizda.cz
+const SERVICES = [
   {
     title: "Výuka v cizím jazyce",
-    desc: "Arabština, vietnamština, ruština, angličtina, čínština. Tlumočník zajištěn v ceně kurzu.",
+    desc: "Arabština, vietnamština, ruština, angličtina, čínština. Tlumočník v ceně.",
+    price: "od 40 000 Kč",
     href: "/exclusive",
   },
   {
-    title: "L17: doprovod mentorem",
-    desc: "Teoretická příprava mentora a společná výcviková jízda se žákem. Cena dle dohody.",
-    href: "/kontakt",
-  },
-  {
     title: "Kondiční jízdy",
-    desc: "Pro řidiče s průkazem, kteří si chtějí zopakovat nebo zdokonalit jízdu. 45 / 60 / 90 minut.",
+    desc: "Pro řidiče s průkazem, kteří chtějí získat jistotu po delší pauze.",
+    price: "od 800 Kč",
     href: "/cenik",
   },
   {
     title: "Vrácení řidičského průkazu",
-    desc: "Kurz pro uchazeče vracející se po odebrání ŘP. Podmínky a cenu upřesníme při kontaktu.",
+    desc: "Přezkoušení pro žadatele o vrácení ŘP po jeho odebrání.",
+    price: "6 000 Kč",
+    href: "/cenik",
+  },
+  {
+    title: "Výcvik mentora (L17)",
+    desc: "Teoretická příprava doprovázející osoby a společná výcviková jízda se žákem.",
+    price: "jízda 2 000 Kč",
+    href: "/cenik",
+  },
+  {
+    title: "Školení řidičů referentů",
+    desc: "Pravidelné školení pro zaměstnance, kteří řídí služební vozidla.",
+    price: "dle dohody",
+    href: "/kontakt",
+  },
+  {
+    title: "Dárkový poukaz",
+    desc: "Kurz nebo kondiční jízdy jako dárek. Poukaz připravíme na míru.",
+    price: "dle dohody",
     href: "/kontakt",
   },
 ];
@@ -69,101 +73,82 @@ const OTHER_COURSES = [
 export default function KurzyPage() {
   return (
     <main id="main-content">
-      {/* Header */}
-      <section className="bg-white pt-24 pb-16 sm:pb-20" aria-labelledby="kurzy-heading">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <FadeIn direction="up">
-              <h1
-                id="kurzy-heading"
-                className="text-4xl sm:text-5xl font-bold text-[#111827] tracking-tight leading-[1.08] mb-5"
-              >
-                Kurzy řidičských průkazů
-              </h1>
-              <p className="text-[1.0625rem] text-[#4b5563] leading-relaxed mb-8 max-w-md">
-                Nabízíme kurzy skupiny B, výuku v&nbsp;cizích jazycích, L17 mentoring
-                a&nbsp;kondiční jízdy. Výcvik probíhá v&nbsp;Rakovníku a&nbsp;okolí, vlastním tempem
-                a&nbsp;s&nbsp;klidným instruktorem.
-              </p>
-              <Link
-                href="/kontakt"
-                className="group inline-flex items-center gap-2 bg-[#047857] text-white text-[1rem] font-semibold px-7 py-3.5 rounded-lg shadow-sm hover:bg-[#065f46] transition-colors active:scale-[0.98]"
-              >
-                Zapsat se do kurzu
-                <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            </FadeIn>
-
-            <FadeIn direction="right" className="relative">
-              <div className="relative overflow-hidden rounded-2xl shadow-2xl">
-                <Image
-                  src="/images/stock-zacatek.jpg"
-                  alt="Usměvavá žákyně autoškoly za volantem během výcvikové jízdy"
-                  width={1600}
-                  height={1067}
-                  className="w-full h-auto object-cover"
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 560px"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-2xl"
-                />
-              </div>
-            </FadeIn>
+      <PageHero
+        id="kurzy-heading"
+        title="Kurzy řidičských průkazů"
+        lead={cz(
+          "Hlavní kurz skupiny B a k němu služby pro cizince, řidiče po pauze, mentory i firmy. Výcvik probíhá v Rakovníku a okolí."
+        )}
+        actions={
+          <>
+            <Link href="/kontakt" className={buttonPrimary}>
+              Chci začít jezdit
+              <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            <Link href="/cenik" className={buttonSecondary}>
+              Ceník
+            </Link>
+          </>
+        }
+        aside={
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#e5e7eb]">
+            <Image
+              src="/images/stock-zacatek.jpg"
+              alt="Usměvavá žákyně autoškoly za volantem během výcvikové jízdy"
+              fill
+              className="object-cover"
+              priority
+              sizes="(max-width: 1024px) 100vw, 560px"
+            />
           </div>
-        </div>
-      </section>
+        }
+      />
 
-      {/* Skupina B — hlavní kurz */}
-      <section className="bg-[#f9fafb] py-14 sm:py-16" aria-labelledby="b-heading">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <FadeIn direction="up" className="mb-8">
-            <h2 id="b-heading" className="text-2xl font-bold text-[#111827] mb-2">
-              Kurz skupiny B
-            </h2>
-            <p className="text-[#6b7280] text-[0.9375rem]">
-              Základní kurz pro získání řidičského průkazu skupiny B.
+      {/* Group B course */}
+      <section className="bg-[#f9fafb] py-20 sm:py-28" aria-labelledby="b-heading">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <FadeIn direction="up" className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 id="b-heading" className="text-3xl font-bold tracking-tight text-[#111827] sm:text-5xl">
+                Kurz skupiny B
+              </h2>
+              <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-[#4b5563]">
+                {cz("Od zápisu po řidičák v ruce. Vše v zákonném rozsahu dle zákona č. 247/2000 Sb.")}
+              </p>
+            </div>
+            <p className="text-lg text-[#4b5563]">
+              od <span className="text-3xl font-extrabold text-[#111827]">17&nbsp;000&nbsp;Kč</span>
             </p>
           </FadeIn>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-            {/* Co je součástí */}
-            <FadeIn direction="left">
-              <h3 className="text-sm font-semibold text-[#374151] uppercase tracking-widest mb-4">
-                Co je v ceně
-              </h3>
-              <ul className="flex flex-col gap-2.5">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+            <FadeIn direction="up" className="lg:col-span-5">
+              <h3 className="mb-5 text-xl font-bold text-[#111827]">Co je v ceně</h3>
+              <ul className="flex flex-col gap-3.5">
                 {INCLUDED.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-[0.9375rem] text-[#374151]">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#047857] shrink-0" aria-hidden="true" />
-                    {item}
+                  <li key={item} className="flex items-start gap-3 text-base text-[#374151]">
+                    <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-[#047857]" />
+                    {cz(item)}
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 text-sm text-[#6b7280]">
-                Ceny kurzů skupiny B:{" "}
-                <Link href="/cenik" className="text-[#047857] hover:underline">
-                  viz ceník →
-                </Link>
-              </p>
+              <Link
+                href="/cenik"
+                className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#047857] hover:text-[#065f46]"
+              >
+                Basic, Standard a další varianty v ceníku
+                <ArrowRight size={15} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+              </Link>
             </FadeIn>
 
-            {/* Průběh */}
-            <FadeIn direction="right">
-              <h3 className="text-sm font-semibold text-[#374151] uppercase tracking-widest mb-4">
-                Průběh kurzu
-              </h3>
-              <ol className="flex flex-col gap-5" aria-label="Kroky kurzu">
-                {STEPS.map(({ Icon, title, desc }, i) => (
-                  <li key={title} className="flex items-start gap-4">
-                    <div className="w-8 h-8 flex items-center justify-center rounded-full bg-[#047857] text-white text-xs font-bold shrink-0 mt-0.5">
-                      {i + 1}
-                    </div>
-                    <div>
-                      <p className="text-[0.9375rem] font-semibold text-[#111827]">{title}</p>
-                      <p className="text-sm text-[#6b7280] mt-0.5 leading-relaxed">{desc}</p>
-                    </div>
+            <FadeIn direction="up" delay={0.1} className="lg:col-span-7">
+              <h3 className="mb-5 text-xl font-bold text-[#111827]">Jak kurz probíhá</h3>
+              <ol className="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2" aria-label="Kroky kurzu">
+                {STEPS.map(({ title, desc }, i) => (
+                  <li key={title} className="border-t-2 border-[#047857] pt-4">
+                    <p className="text-sm font-semibold text-[#047857]">{i + 1}.</p>
+                    <p className="mt-1 text-lg font-bold text-[#111827]">{title}</p>
+                    <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-[#4b5563]">{cz(desc)}</p>
                   </li>
                 ))}
               </ol>
@@ -172,25 +157,32 @@ export default function KurzyPage() {
         </div>
       </section>
 
-      {/* Ostatní kurzy */}
-      <section className="bg-white py-14 sm:py-16" aria-labelledby="ostatni-heading">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <FadeIn direction="up" className="mb-8">
-            <h2 id="ostatni-heading" className="text-2xl font-bold text-[#111827] mb-2">
-              Ostatní kurzy a služby
+      {/* Other services as a price list */}
+      <section className="bg-white py-20 sm:py-28" aria-labelledby="sluzby-heading">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <FadeIn direction="up" className="mb-10">
+            <h2 id="sluzby-heading" className="text-3xl font-bold tracking-tight text-[#111827] sm:text-5xl">
+              Další kurzy a služby
             </h2>
           </FadeIn>
-          <StaggerContainer staggerDelay={0.08} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {OTHER_COURSES.map(({ title, desc, href }) => (
+
+          <StaggerContainer staggerDelay={0.05} className="divide-y divide-[#e5e7eb] border-y border-[#e5e7eb]">
+            {SERVICES.map(({ title, desc, price, href }) => (
               <StaggerItem key={title}>
                 <Link
                   href={href}
-                  className="block rounded-lg border border-[#e5e7eb] bg-white p-6 hover:border-[#047857] transition-colors group"
+                  className="group grid grid-cols-1 gap-2 py-6 transition-colors hover:bg-[#f9fafb] sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:px-4"
                 >
-                  <p className="text-[0.9375rem] font-semibold text-[#111827] group-hover:text-[#047857] transition-colors mb-1.5">
+                  <span className="text-lg font-bold text-[#111827] transition-colors group-hover:text-[#047857] sm:col-span-4">
                     {title}
-                  </p>
-                  <p className="text-sm text-[#6b7280] leading-relaxed">{desc}</p>
+                  </span>
+                  <span className="text-[0.9375rem] leading-relaxed text-[#4b5563] sm:col-span-6">
+                    {cz(desc)}
+                  </span>
+                  <span className="flex items-center gap-2 font-semibold text-[#111827] sm:col-span-2 sm:justify-end">
+                    {price}
+                    <ArrowRight size={15} aria-hidden="true" className="text-[#047857] transition-transform group-hover:translate-x-0.5" />
+                  </span>
                 </Link>
               </StaggerItem>
             ))}
@@ -198,20 +190,7 @@ export default function KurzyPage() {
         </div>
       </section>
 
-      {/* Zápis */}
-      <section className="bg-[#f9fafb] py-12 border-t border-[#e5e7eb]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <FadeIn direction="up">
-            <p className="text-[#374151] mb-3">
-              <span className="font-semibold">Zápis:</span> Kontaktujte nás telefonicky nebo e-mailem.
-              Upřesníme volné termíny a podmínky kurzu.
-            </p>
-            <Link href="/kontakt" className="text-[#047857] font-semibold text-sm hover:underline">
-              Kontaktní informace →
-            </Link>
-          </FadeIn>
-        </div>
-      </section>
+      <ReadyToDriveSection />
     </main>
   );
 }

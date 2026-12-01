@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Check, ArrowRight } from "lucide-react";
-import { LANGUAGES, PRICING_TIERS } from "@/lib/data";
+import { PRICING_TIERS } from "@/lib/data";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/FadeIn";
-import { cn } from "@/lib/utils";
+import { cn, cz } from "@/lib/utils";
+import PageHero, { buttonPrimary } from "@/components/sections/PageHero";
+import NativeLanguages from "@/components/sections/NativeLanguages";
+import ReadyToDriveSection from "@/components/sections/ReadyToDriveSection";
 
 export const metadata: Metadata = {
   title: "Výuka v cizím jazyce",
   description:
-    "Výcvik řidičského průkazu skupiny B v arabštině, vietnamštině, ruštině, angličtině nebo čínštině. Rakovník. Tlumočník zajištěn, prioritní termíny.",
+    "Výcvik řidičského průkazu skupiny B v arabštině, vietnamštině, ruštině, angličtině nebo čínštině. Rakovník. Tlumočník zajištěn na celý kurz.",
 };
 
 function formatPrice(price: number) {
@@ -32,64 +34,24 @@ const PROCESS = [
 export default function ExclusivePage() {
   return (
     <main id="main-content">
-      {/* Page hero */}
-      <section
-        className="relative bg-white pt-24 pb-20 sm:pb-28 overflow-hidden"
-        aria-labelledby="exclusive-heading"
-      >
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <FadeIn direction="up">
-              <h1
-                id="exclusive-heading"
-                className="text-4xl sm:text-5xl font-bold text-[#111827] tracking-tight leading-[1.1] mb-6"
-              >
-                Výcvik v&nbsp;cizím jazyce
-              </h1>
-              <p className="text-[1.125rem] text-[#4b5563] leading-relaxed mb-8 max-w-md">
-                Jediná autoškola v Rakovníku specializovaná na řidiče-cizince. Zajistíme
-                certifikovaného tlumočníka pro celý průběh výcviku i při zkouškách na magistrátu.
-              </p>
-              <div className="flex flex-wrap gap-2 mb-8">
-                {LANGUAGES.map((lang) => (
-                  <span
-                    key={lang.code}
-                    className="inline-flex items-center gap-1.5 bg-[#f0fdf4] border border-[#bbf7d0] text-[#065f46] text-sm font-semibold px-3 py-1.5 rounded-full"
-                  >
-                    <span lang={lang.code} dir={lang.dir}>{lang.native}</span>
-                    <span className="font-normal text-[#047857]">{lang.name}</span>
-                  </span>
-                ))}
-              </div>
-              <Link
-                href="/kontakt"
-                className="group inline-flex items-center gap-2 bg-[#047857] text-white text-[1rem] font-semibold px-7 py-3.5 rounded-md hover:bg-[#065f46] transition-all hover:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2"
-              >
-                Mám zájem
-                <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            </FadeIn>
-
-            <FadeIn direction="right" className="relative">
-              <div className="relative overflow-hidden rounded-2xl shadow-2xl">
-                <Image
-                  src="/images/stock-instruktor.jpg"
-                  alt="Instruktor autoškoly s tlumočením provází žákyni z cizojazyčného kurzu za volantem"
-                  width={1600}
-                  height={1067}
-                  className="w-full h-auto object-cover"
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 560px"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-2xl"
-                />
-              </div>
-            </FadeIn>
+      <PageHero
+        id="exclusive-heading"
+        title={"Výcvik v\u00a0cizím jazyce"}
+        lead={cz(
+          "Specializujeme se na řidiče-cizince. Tlumočníka zajistíme na celý výcvik i na zkoušku na magistrátu."
+        )}
+        actions={
+          <Link href="/kontakt" className={buttonPrimary}>
+            Mám zájem
+            <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        }
+        aside={
+          <div className="rounded-2xl bg-[#064e3b] p-7 sm:p-9">
+            <NativeLanguages size="lg" />
           </div>
-        </div>
-      </section>
+        }
+      />
 
       {/* Process */}
       <section className="bg-[#f9fafb] py-20 sm:py-24" aria-labelledby="process-heading">
@@ -97,17 +59,17 @@ export default function ExclusivePage() {
           <FadeIn direction="up" className="max-w-2xl mb-12">
             <h2
               id="process-heading"
-              className="text-3xl sm:text-4xl font-bold text-[#111827]"
+              className="text-3xl font-bold tracking-tight text-[#111827] sm:text-5xl"
             >
               Vše zařídíme za vás
             </h2>
           </FadeIn>
-          <StaggerContainer staggerDelay={0.1} className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <StaggerContainer staggerDelay={0.08} className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {PROCESS.map(({ step, text }) => (
               <StaggerItem key={step}>
-                <div className="flex items-start gap-4 rounded-xl border border-[#e5e7eb] bg-white p-6">
-                  <span className="shrink-0 text-2xl font-black text-[#047857]">{step}</span>
-                  <p className="text-[#374151] text-[0.9375rem] leading-relaxed">{text}</p>
+                <div className="border-t-2 border-[#047857] pt-4">
+                  <p className="text-sm font-semibold text-[#047857]">{Number(step)}.</p>
+                  <p className="mt-1.5 text-base font-semibold leading-snug text-[#111827]">{cz(text)}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -121,13 +83,12 @@ export default function ExclusivePage() {
           <FadeIn direction="up" className="max-w-2xl mb-14">
             <h2
               id="exclusive-pricing-heading"
-              className="text-3xl sm:text-4xl font-bold text-[#111827]"
+              className="text-3xl font-bold tracking-tight text-[#111827] sm:text-5xl"
             >
               Exclusive & VIP balíčky
             </h2>
             <p className="mt-4 text-[1.0625rem] text-[#6b7280] leading-relaxed">
-              Vyberte si úroveň služeb. V ceně jsou zahrnuty veškeré učební materiály,
-              překladatelské služby a doprovod při zkouškách.
+              {cz("V ceně jsou učební materiály, tlumočení a doprovod na zkoušku.")}
             </p>
           </FadeIn>
 
@@ -149,7 +110,7 @@ export default function ExclusivePage() {
                         <span
                           className={cn(
                             "text-[11px] font-semibold px-2.5 py-0.5 rounded-full",
-                            dark ? "bg-white text-[#065f46]" : "bg-[#047857] text-white"
+                            dark ? "bg-[#a7f3d0] text-[#064e3b]" : "bg-[#047857] text-white"
                           )}
                         >
                           {tier.badge}
@@ -223,29 +184,7 @@ export default function ExclusivePage() {
         </div>
       </section>
 
-      {/* Language cards grid */}
-      <section className="bg-[#f0fdf4] py-16 sm:py-20" aria-labelledby="langs-heading">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <FadeIn direction="up" className="text-center mb-10">
-            <h2
-              id="langs-heading"
-              className="text-2xl font-bold text-[#111827]"
-            >
-              Jazyky, ve kterých vyučujeme
-            </h2>
-          </FadeIn>
-          <StaggerContainer staggerDelay={0.08} className="flex flex-wrap justify-center gap-4">
-            {LANGUAGES.map((lang) => (
-              <StaggerItem key={lang.code}>
-                <div className="flex flex-col items-center gap-2 bg-white rounded-xl border border-[#bbf7d0] px-8 py-6 shadow-sm min-w-[120px]">
-                  <span lang={lang.code} dir={lang.dir} className="text-3xl font-semibold text-[#111827]">{lang.native}</span>
-                  <span className="text-sm text-[#4b5563]">{lang.name}</span>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
+      <ReadyToDriveSection />
     </main>
   );
 }

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Phone, Mail, MapPin, CreditCard, Clock, Brain } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { SITE } from "@/lib/data";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { cz } from "@/lib/utils";
 import ContactForm from "./ContactForm";
 
 export const metadata: Metadata = {
@@ -22,174 +23,120 @@ const HOURS = [
 export default function KontaktPage() {
   return (
     <main id="main-content">
-      {/* Page hero */}
-      <section className="bg-white pt-24 pb-12" aria-labelledby="kontakt-heading">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <FadeIn direction="up" className="max-w-2xl">
+      <section className="bg-white pb-20 pt-28 sm:pb-28 sm:pt-32" aria-labelledby="kontakt-heading">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+          {/* Left: how to reach us */}
+          <FadeIn direction="up" className="lg:col-span-5">
             <h1
               id="kontakt-heading"
-              className="text-4xl sm:text-5xl font-bold text-[#111827] tracking-tight leading-[1.1] mb-4"
+              className="text-4xl font-extrabold leading-[1.02] tracking-[-0.025em] text-[#111827] sm:text-5xl lg:text-6xl"
             >
-              Pojďme to rozjet
+              Kontakt
             </h1>
-            <p className="text-[1.125rem] text-[#4b5563] leading-relaxed">
-              Zavolejte nebo napište. Odpovídáme rychle, bez čekání a bez fronty.
+            <p className="mt-6 max-w-md text-[1.0625rem] leading-relaxed text-[#4b5563] sm:text-lg">
+              {cz("Nejrychlejší je zavolat. Volat můžete kdykoliv, i o víkendu.")}
             </p>
+
+            <a
+              href={`tel:${SITE.phonePlain}`}
+              className="mt-8 block text-4xl font-extrabold tracking-tight text-[#111827] underline decoration-[#047857]/30 decoration-2 underline-offset-8 transition-colors hover:decoration-[#047857] sm:text-5xl"
+              aria-label={`Zavolat na číslo ${SITE.phone}`}
+            >
+              {SITE.phone}
+            </a>
+
+            <dl className="mt-10 flex flex-col gap-6 text-base">
+              <div>
+                <dt className="text-sm text-[#6b7280]">E-mail</dt>
+                <dd className="mt-1">
+                  <a
+                    href={`mailto:${SITE.email}`}
+                    className="inline-flex items-center gap-2 font-semibold text-[#111827] hover:text-[#047857]"
+                  >
+                    <Mail size={16} aria-hidden="true" className="text-[#047857]" />
+                    {SITE.email}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-sm text-[#6b7280]">Učebna a kancelář</dt>
+                <dd className="mt-1">
+                  <a
+                    href={SITE.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-start gap-2 font-semibold text-[#111827] hover:text-[#047857]"
+                  >
+                    <MapPin size={16} aria-hidden="true" className="mt-1 shrink-0 text-[#047857]" />
+                    <address className="not-italic">
+                      {SITE.address}
+                      <br />
+                      {SITE.zip} {SITE.city}
+                    </address>
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-sm text-[#6b7280]">Úřední hodiny</dt>
+                <dd className="mt-2">
+                  <dl className="divide-y divide-[#e5e7eb] border-y border-[#e5e7eb]">
+                    {HOURS.map(({ day, time }) => (
+                      <div key={day} className="flex justify-between gap-6 py-2.5 text-[0.9375rem]">
+                        <dt className="text-[#374151]">{day}</dt>
+                        <dd className="font-semibold text-[#111827]">{time}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p className="mt-2 text-sm text-[#6b7280]">
+                    {cz("Jízdy probíhají od rána do večera podle vašich možností.")}
+                  </p>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-sm text-[#6b7280]">Bankovní spojení</dt>
+                <dd className="mt-1 font-semibold text-[#111827]">
+                  {SITE.bankAccount} <span className="font-normal text-[#4b5563]">({SITE.bankName})</span>
+                </dd>
+              </div>
+            </dl>
           </FadeIn>
+
+          {/* Right: form, then map */}
+          <div className="flex flex-col gap-6 lg:col-span-7">
+            <FadeIn direction="up" delay={0.1}>
+              <div className="rounded-2xl bg-[#f0fdf4] p-6 sm:p-8">
+                <h2 className="mb-6 text-2xl font-bold text-[#111827]">Napište nám</h2>
+                <ContactForm />
+              </div>
+            </FadeIn>
+            <FadeIn direction="up" delay={0.15}>
+              <div className="h-[300px] overflow-hidden rounded-2xl border border-[#e5e7eb]">
+                <iframe
+                  title="Mapa: Autoškola Jízda, Rakovník"
+                  src={MAP_EMBED}
+                  className="h-full w-full"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+            </FadeIn>
+          </div>
         </div>
       </section>
 
-      {/* Main contact grid */}
-      <section className="bg-white py-12 sm:py-16" aria-label="Kontaktní informace">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Left: contact details + hours + psychologist */}
-            <div className="flex flex-col gap-8">
-              {/* Contact details */}
-              <FadeIn direction="left">
-                <div className="rounded-xl border border-[#e5e7eb] bg-white p-7">
-                  <h2 className="text-lg font-bold text-[#111827] mb-5">
-                    Kontaktní údaje
-                  </h2>
-                  <ul className="flex flex-col gap-5" aria-label="Kontaktní informace">
-                    <li>
-                      <a
-                        href={`tel:${SITE.phonePlain}`}
-                        className="flex items-center gap-4 group"
-                        aria-label={`Zavolat na číslo ${SITE.phone}`}
-                      >
-                        <div className="w-11 h-11 flex items-center justify-center rounded-lg bg-[#f0fdf4] group-hover:bg-[#dcfce7] transition-colors shrink-0">
-                          <Phone size={18} className="text-[#047857]" aria-hidden="true" />
-                        </div>
-                        <div>
-                          <p className="text-xs text-[#6b7280] mb-0.5">
-                            Telefon (volejte kdykoliv)
-                          </p>
-                          <p className="text-[1.0625rem] font-semibold text-[#111827] group-hover:text-[#047857] transition-colors">
-                            {SITE.phone}
-                          </p>
-                        </div>
-                      </a>
-                    </li>
-                    <li>
-                      <a
-                        href={`mailto:${SITE.email}`}
-                        className="flex items-center gap-4 group"
-                        aria-label={`Napsat e-mail na ${SITE.email}`}
-                      >
-                        <div className="w-11 h-11 flex items-center justify-center rounded-lg bg-[#f0fdf4] group-hover:bg-[#dcfce7] transition-colors shrink-0">
-                          <Mail size={18} className="text-[#047857]" aria-hidden="true" />
-                        </div>
-                        <div>
-                          <p className="text-xs text-[#6b7280] mb-0.5">E-mail</p>
-                          <p className="text-[1.0625rem] font-semibold text-[#111827] group-hover:text-[#047857] transition-colors">
-                            {SITE.email}
-                          </p>
-                        </div>
-                      </a>
-                    </li>
-                    <li className="flex items-center gap-4">
-                      <div className="w-11 h-11 flex items-center justify-center rounded-lg bg-[#f0fdf4] shrink-0">
-                        <MapPin size={18} className="text-[#047857]" aria-hidden="true" />
-                      </div>
-                      <div>
-                        <p className="text-xs text-[#6b7280] mb-0.5">Adresa (3. patro)</p>
-                        <address className="text-[1.0625rem] font-semibold text-[#111827] not-italic">
-                          {SITE.address}
-                          <br />
-                          {SITE.city} {SITE.zip}
-                        </address>
-                      </div>
-                    </li>
-                    <li className="flex items-center gap-4">
-                      <div className="w-11 h-11 flex items-center justify-center rounded-lg bg-[#f0fdf4] shrink-0">
-                        <CreditCard size={18} className="text-[#047857]" aria-hidden="true" />
-                      </div>
-                      <div>
-                        <p className="text-xs text-[#6b7280] mb-0.5">
-                          Bankovní spojení (Fio Banka)
-                        </p>
-                        <p className="text-[1.0625rem] font-semibold text-[#111827]">
-                          {SITE.bankAccount}
-                        </p>
-                      </div>
-                    </li>
-                  </ul>
-                  <a
-                    href={`tel:${SITE.phonePlain}`}
-                    className="mt-6 inline-flex items-center justify-center gap-2 bg-[#047857] text-white text-[1rem] font-semibold px-7 py-3.5 rounded-md hover:bg-[#065f46] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2"
-                  >
-                    <Phone size={17} aria-hidden="true" />
-                    Zavolat nyní
-                  </a>
-                </div>
-              </FadeIn>
-
-              {/* Office hours */}
-              <FadeIn direction="left">
-                <div className="rounded-xl border border-[#e5e7eb] bg-[#f9fafb] p-7">
-                  <div className="flex items-center gap-2 mb-5">
-                    <Clock size={16} className="text-[#047857]" aria-hidden="true" />
-                    <h2 className="text-base font-bold text-[#111827]">Úřední hodiny</h2>
-                  </div>
-                  <ul className="flex flex-col gap-3">
-                    {HOURS.map(({ day, time }) => (
-                      <li
-                        key={day}
-                        className="flex items-center justify-between border-b border-[#e5e7eb] pb-3 last:border-0 last:pb-0"
-                      >
-                        <span className="text-sm text-[#374151]">{day}</span>
-                        <span className="text-sm font-semibold text-[#111827]">{time}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="mt-4 text-xs text-[#6b7280]">
-                    Jízdy probíhají od rána do večera dle vašich možností.
-                  </p>
-                </div>
-              </FadeIn>
-
-              {/* Traffic psychologist */}
-              <FadeIn direction="left">
-                <div className="rounded-xl border border-[#e5e7eb] bg-white p-7">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Brain size={16} className="text-[#047857]" aria-hidden="true" />
-                    <h2 className="text-base font-bold text-[#111827]">Dopravní psycholog</h2>
-                  </div>
-                  <p className="text-sm text-[#6b7280] leading-relaxed">
-                    Externě spolupracujeme s dopravním psychologem. Dopravně-psychologické
-                    vyšetření zajistíme přímo za vás. Ideální pro uchazeče o vrácení ŘP i
-                    pro profesionální řidiče. Kontaktujte nás pro více informací.
-                  </p>
-                </div>
-              </FadeIn>
-            </div>
-
-            {/* Right: map + form */}
-            <div className="flex flex-col gap-8">
-              {/* Map */}
-              <FadeIn direction="right">
-                <div className="rounded-xl overflow-hidden border border-[#e5e7eb] shadow-sm h-[320px]">
-                  <iframe
-                    title="Mapa: Autoškola Jízda, Rakovník"
-                    src={MAP_EMBED}
-                    className="w-full h-full"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    aria-label="Mapa umístění autoškoly v Rakovníku"
-                  />
-                </div>
-              </FadeIn>
-
-              {/* Contact form */}
-              <FadeIn direction="right">
-                <div className="rounded-xl border border-[#e5e7eb] bg-white p-7">
-                  <h2 className="text-lg font-bold text-[#111827] mb-5">Napište nám</h2>
-                  <ContactForm />
-                </div>
-              </FadeIn>
-            </div>
-          </div>
+      {/* Traffic psychologist: a real reason people call */}
+      <section className="border-t border-[#e5e7eb] bg-white py-14" aria-labelledby="psycholog-heading">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <FadeIn direction="up" className="max-w-2xl">
+            <h2 id="psycholog-heading" className="text-xl font-bold text-[#111827]">
+              Dopravní psycholog
+            </h2>
+            <p className="mt-2 text-base leading-relaxed text-[#4b5563]">
+              {cz(
+                "Externě spolupracujeme s dopravním psychologem a dopravně-psychologické vyšetření zajistíme za vás. Hodí se třeba při vracení řidičského průkazu."
+              )}
+            </p>
+          </FadeIn>
         </div>
       </section>
     </main>
