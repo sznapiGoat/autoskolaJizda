@@ -31,7 +31,7 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative isolate flex min-h-[640px] items-end overflow-hidden bg-[#0b1f17] pt-16 lg:min-h-[86dvh]"
+      className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-[#0b1f17]"
       aria-labelledby="hero-heading"
     >
       {/* Background video (Pexels, free licence) */}
@@ -52,13 +52,17 @@ export default function HeroSection() {
         <source src="/video/hero-lesni-cesta.mp4" type="video/mp4" />
       </video>
 
-      {/* Legibility scrim */}
+      {/* Legibility scrims: top for the header, bottom/left for the copy */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-[#06140e]/60 to-transparent"
+      />
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-gradient-to-t from-[#06140e]/90 via-[#06140e]/45 to-[#06140e]/20 lg:bg-gradient-to-r lg:from-[#06140e]/85 lg:via-[#06140e]/50 lg:to-transparent"
       />
 
-      <div className="mx-auto w-full max-w-6xl px-4 pb-14 pt-24 sm:px-6 lg:px-8 lg:pb-20">
+      <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-32 sm:px-6 lg:px-8 lg:pb-24">
         <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

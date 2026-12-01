@@ -27,18 +27,26 @@ export default function NavBar() {
     setScrolled((prev) => (prev === next ? prev : next));
   });
 
+  // Homepage: transparent header floating over the hero video until you scroll
+  const overHero = pathname === "/" && !scrolled && !open;
+
   return (
     <header
       className={cn(
         "fixed top-0 inset-x-0 z-50 transition-all duration-300",
-        scrolled
-          ? "bg-white/95 backdrop-blur-sm border-b border-[#e5e7eb] shadow-sm"
-          : "bg-white"
+        overHero
+          ? "bg-transparent"
+          : scrolled
+            ? "bg-white/95 backdrop-blur-sm border-b border-[#e5e7eb] shadow-sm"
+            : "bg-white"
       )}
     >
       {/* Scroll progress bar */}
       <m.div
-        className="absolute top-0 left-0 h-[2px] w-full bg-[#047857] origin-left"
+        className={cn(
+          "absolute top-0 left-0 h-[2px] w-full bg-[#047857] origin-left",
+          overHero && "opacity-0"
+        )}
         style={{ scaleX: scrollYProgress }}
         aria-hidden="true"
       />
@@ -64,13 +72,24 @@ export default function NavBar() {
                 height={36}
                 priority
                 aria-hidden="true"
+                className={cn("transition-[filter] duration-300", overHero && "brightness-0 invert")}
               />
             </m.div>
             <span className="flex flex-col leading-none text-left">
-              <span className="text-[15px] font-bold tracking-tight text-[#111827] group-hover:text-[#047857] transition-colors">
+              <span
+                className={cn(
+                  "text-[15px] font-bold tracking-tight transition-colors",
+                  overHero ? "text-white" : "text-[#111827] group-hover:text-[#047857]"
+                )}
+              >
                 Autoškola Jízda
               </span>
-              <span className="text-[11px] text-[#6b7280] font-normal tracking-wide">
+              <span
+                className={cn(
+                  "text-[11px] font-normal tracking-wide transition-colors",
+                  overHero ? "text-white/75" : "text-[#6b7280]"
+                )}
+              >
                 Rakovník
               </span>
             </span>
@@ -87,7 +106,11 @@ export default function NavBar() {
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "relative px-3 py-1.5 text-sm font-medium rounded-md transition-colors",
-                    active ? "text-[#047857]" : "text-[#374151] hover:text-[#047857]"
+                    overHero
+                      ? "text-white/90 hover:text-white"
+                      : active
+                        ? "text-[#047857]"
+                        : "text-[#374151] hover:text-[#047857]"
                   )}
                 >
                   {active && (
@@ -107,9 +130,11 @@ export default function NavBar() {
             href="/kontakt"
             className={cn(
               "hidden md:inline-flex text-sm font-semibold px-4 py-2 rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2",
-              pathname === "/kontakt"
-                ? "bg-[#065f46] text-white border-[#065f46]"
-                : "bg-[#047857] text-white border-[#047857] hover:bg-[#065f46]"
+              overHero
+                ? "bg-white text-[#065f46] border-white hover:bg-[#ecfdf5] focus-visible:ring-white focus-visible:ring-offset-transparent"
+                : pathname === "/kontakt"
+                  ? "bg-[#065f46] text-white border-[#065f46]"
+                  : "bg-[#047857] text-white border-[#047857] hover:bg-[#065f46]"
             )}
             aria-current={pathname === "/kontakt" ? "page" : undefined}
           >
@@ -119,7 +144,12 @@ export default function NavBar() {
           {/* Mobile hamburger */}
           <button
             onClick={() => setOpen((v) => !v)}
-            className="md:hidden p-2 rounded-md text-[#374151] hover:bg-[#f3f4f6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]"
+            className={cn(
+              "md:hidden p-2 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2",
+              overHero
+                ? "text-white hover:bg-white/10 focus-visible:ring-white"
+                : "text-[#374151] hover:bg-[#f3f4f6] focus-visible:ring-[#047857]"
+            )}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Zavřít menu" : "Otevřít menu"}
