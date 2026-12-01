@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ExternalLink, Download, ArrowRight, BookOpen, Scale } from "lucide-react";
+import { ExternalLink, Download, ArrowRight, BookOpen } from "lucide-react";
 import { RESOURCES_EXTERNAL, RESOURCES_DOWNLOADS, FAQ_ITEMS } from "@/lib/data";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/FadeIn";
 
 export const metadata: Metadata = {
-  title: "Pro studenty — Materiály a FAQ",
+  title: "Pro studenty: materiály a FAQ",
   description:
     "Studijní materiály, formuláře ke stažení, testové otázky a zákon č. 247/2000 Sb. pro žáky Autoškoly Jízda v Rakovníku.",
 };
@@ -17,9 +17,6 @@ export default function StudentiPage() {
       <section className="bg-white pt-24 pb-20 sm:pb-24" aria-labelledby="studenti-heading">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn direction="up" className="max-w-3xl">
-            <p className="text-sm font-semibold text-[#047857] uppercase tracking-widest mb-3">
-              Portál pro studenty
-            </p>
             <h1
               id="studenti-heading"
               className="text-4xl sm:text-5xl font-bold text-[#111827] tracking-tight leading-[1.1] mb-6"
@@ -38,12 +35,6 @@ export default function StudentiPage() {
       <section className="bg-[#f9fafb] py-16 sm:py-20" aria-labelledby="downloads-heading">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn direction="up" className="max-w-2xl mb-10">
-            <div className="flex items-center gap-2 mb-3">
-              <Download size={16} className="text-[#047857]" aria-hidden="true" />
-              <p className="text-sm font-semibold text-[#047857] uppercase tracking-widest">
-                Formuláře ke stažení
-              </p>
-            </div>
             <h2
               id="downloads-heading"
               className="text-2xl sm:text-3xl font-bold text-[#111827]"
@@ -81,12 +72,6 @@ export default function StudentiPage() {
       <section className="bg-white py-16 sm:py-20" aria-labelledby="links-heading">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn direction="up" className="max-w-2xl mb-10">
-            <div className="flex items-center gap-2 mb-3">
-              <ExternalLink size={16} className="text-[#047857]" aria-hidden="true" />
-              <p className="text-sm font-semibold text-[#047857] uppercase tracking-widest">
-                Užitečné zdroje
-              </p>
-            </div>
             <h2
               id="links-heading"
               className="text-2xl sm:text-3xl font-bold text-[#111827]"
@@ -124,12 +109,6 @@ export default function StudentiPage() {
       <section className="bg-[#f0fdf4] py-16 sm:py-20" aria-labelledby="law-heading">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn direction="up" className="max-w-3xl">
-            <div className="flex items-center gap-2 mb-3">
-              <Scale size={16} className="text-[#047857]" aria-hidden="true" />
-              <p className="text-sm font-semibold text-[#047857] uppercase tracking-widest">
-                Legislativa
-              </p>
-            </div>
             <h2
               id="law-heading"
               className="text-2xl sm:text-3xl font-bold text-[#111827] mb-5"
@@ -174,9 +153,6 @@ export default function StudentiPage() {
       <section className="bg-white py-16 sm:py-24" aria-labelledby="faq-heading">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn direction="up" className="mb-12">
-            <p className="text-sm font-semibold text-[#047857] uppercase tracking-widest mb-3">
-              FAQ
-            </p>
             <h2
               id="faq-heading"
               className="text-3xl sm:text-4xl font-bold text-[#111827]"

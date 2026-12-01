@@ -1,22 +1,17 @@
+import Image from "next/image";
 import { Star } from "lucide-react";
 import { TESTIMONIALS, SITE } from "@/lib/data";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/FadeIn";
 import { TextReveal } from "@/components/ui/motion/TextReveal";
+import { cz, formatRating } from "@/lib/utils";
 
 // Curated, varied selection (calm approach, fear → enjoyment, foreign students)
-const FEATURED_IDS = [1, 3, 4, 6, 8, 33];
-const FEATURED = FEATURED_IDS.map(
-  (id) => TESTIMONIALS.find((t) => t.id === id)!
-).filter(Boolean);
+const FEATURED_IDS = [1, 3, 4, 8];
+const FEATURED = FEATURED_IDS.map((id) => TESTIMONIALS.find((t) => t.id === id)).filter(
+  (t): t is (typeof TESTIMONIALS)[number] => Boolean(t)
+);
 
-const AVATAR_TONES = [
-  "bg-[#047857]",
-  "bg-[#0e7490]",
-  "bg-[#b45309]",
-  "bg-[#7c3aed]",
-  "bg-[#be123c]",
-  "bg-[#1d4ed8]",
-];
+const GOOGLE_REVIEWS_URL = "https://www.google.com/maps/search/Autoškola+Jízda+Rakovník";
 
 function GoogleG({ size = 16 }: { size?: number }) {
   return (
@@ -33,107 +28,93 @@ function StarRow({ count }: { count: number }) {
   return (
     <span className="flex gap-0.5" aria-label={`${count} z 5 hvězd`}>
       {Array.from({ length: count }).map((_, i) => (
-        <Star key={i} size={15} className="fill-gold text-gold" aria-hidden="true" />
+        <Star key={i} size={14} className="fill-gold text-gold" aria-hidden="true" />
       ))}
     </span>
   );
 }
 
+function Review({ review }: { review: (typeof TESTIMONIALS)[number] }) {
+  return (
+    <figure className="flex h-full flex-col gap-4 rounded-2xl border border-[#d1fae5] bg-white p-6">
+      <StarRow count={review.rating} />
+      <blockquote className="flex-1 text-[0.9375rem] leading-relaxed text-[#374151]">
+        „{cz(review.text)}“
+      </blockquote>
+      <figcaption className="text-sm">
+        <span className="font-semibold text-[#111827]">{review.name}</span>
+        <span className="text-[#6b7280]">
+          {", "}
+          <time dateTime={review.date}>
+            {new Date(review.date + "-01").toLocaleDateString("cs-CZ", {
+              month: "long",
+              year: "numeric",
+            })}
+          </time>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
+function Photo({ src, alt, w, h }: { src: string; alt: string; w: number; h: number }) {
+  return (
+    <div className="relative h-full min-h-[260px] overflow-hidden rounded-2xl bg-[#d1fae5]">
+      <Image src={src} alt={alt} width={w} height={h} className="h-full w-full object-cover" sizes="(max-width: 1024px) 100vw, 380px" />
+    </div>
+  );
+}
+
 export default function TestimonialsSection() {
+  const [r1, r2, r3, r4] = FEATURED;
+
   return (
     <section
       id="recenze"
       className="bg-[#f0fdf4] py-20 sm:py-28"
       aria-labelledby="testimonials-heading"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <FadeIn direction="none" className="max-w-2xl mb-10">
-          <p className="flex items-center gap-2 text-sm font-semibold text-[#047857] uppercase tracking-widest mb-3">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <FadeIn direction="none" className="mb-12 max-w-2xl">
+          <p className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-[#047857]">
             <GoogleG size={16} /> Google recenze
           </p>
           <TextReveal
             as="h2"
             id="testimonials-heading"
             stagger={0.05}
-            className="text-3xl sm:text-5xl font-bold text-[#111827] tracking-tight"
+            className="text-3xl font-bold tracking-tight text-[#111827] sm:text-5xl"
           >
-            {`${SITE.reviewCount} recenzí. Průměr ${SITE.googleRating.toFixed(1)} ★.`}
+            {`${SITE.reviewCount} recenzí, průměr ${formatRating(SITE.googleRating)}`}
           </TextReveal>
-          <p className="mt-4 text-[1.0625rem] text-[#4b5563] leading-relaxed">
-            Každé hodnocení si lze ověřit přímo na Google. Nechlubíme se čísly,
-            necháváme mluvit naše absolventy.
+          <p className="mt-4 text-[1.0625rem] leading-relaxed text-[#4b5563]">
+            {cz("Každou si můžete přečíst na Google. Tady je pár z nich a pár našich absolventů.")}
           </p>
         </FadeIn>
 
-        {/* Summary pill */}
-        <FadeIn direction="up" delay={0.1} className="mb-12">
-          <div
-            className="inline-flex items-center gap-5 bg-white border border-[#bbf7d0] rounded-2xl px-6 py-4 shadow-sm"
-            aria-label={`Celkové hodnocení: ${SITE.googleRating} z 5, ${SITE.reviewCount} recenzí`}
-          >
-            <div className="flex items-center gap-2">
-              <GoogleG size={26} />
-              <p className="text-[2rem] font-extrabold text-[#111827] leading-none">
-                {SITE.googleRating.toFixed(1)}
-              </p>
-            </div>
-            <StarRow count={5} />
-            <div className="h-10 w-px bg-[#bbf7d0]" aria-hidden="true" />
-            <div>
-              <p className="text-sm font-semibold text-[#047857]">100 %</p>
-              <p className="text-sm text-[#6b7280]">pětihvězdičkových</p>
-            </div>
-          </div>
-        </FadeIn>
-
-        {/* Static grid of best reviews */}
-        <StaggerContainer
-          staggerDelay={0.08}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
-        >
-          {FEATURED.map((review, i) => (
-            <StaggerItem key={review.id}>
-              <figure className="flex h-full flex-col gap-4 rounded-2xl border border-[#e5e7eb] bg-white px-6 py-6 shadow-sm">
-                <div className="flex items-center justify-between">
-                  <StarRow count={review.rating} />
-                  <GoogleG size={16} />
-                </div>
-                <blockquote className="flex-1 text-[0.9375rem] text-[#374151] leading-relaxed">
-                  &ldquo;{review.text}&rdquo;
-                </blockquote>
-                <figcaption className="flex items-center gap-3 pt-3 border-t border-[#f3f4f6]">
-                  <span
-                    className={`flex h-9 w-9 items-center justify-center rounded-full text-white text-xs font-bold shrink-0 ring-2 ring-white shadow ${
-                      AVATAR_TONES[i % AVATAR_TONES.length]
-                    }`}
-                    aria-hidden="true"
-                  >
-                    {review.initials}
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-[#111827]">{review.name}</p>
-                    <time dateTime={review.date} className="text-xs text-[#6b7280]">
-                      {new Date(review.date + "-01").toLocaleDateString("cs-CZ", {
-                        month: "long",
-                        year: "numeric",
-                      })}
-                    </time>
-                  </div>
-                </figcaption>
-              </figure>
-            </StaggerItem>
-          ))}
+        {/* Real graduates woven between real reviews */}
+        <StaggerContainer staggerDelay={0.07} className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <StaggerItem className="h-full">
+            <Photo src="/images/real-absolventi-auto.jpg" alt="Dva absolventi Autoškoly Jízda s palcem nahoru u výcvikového vozu" w={640} h={480} />
+          </StaggerItem>
+          {r1 && <StaggerItem className="h-full"><Review review={r1} /></StaggerItem>}
+          {r2 && <StaggerItem className="h-full"><Review review={r2} /></StaggerItem>}
+          {r3 && <StaggerItem className="h-full"><Review review={r3} /></StaggerItem>}
+          {r4 && <StaggerItem className="h-full"><Review review={r4} /></StaggerItem>}
+          <StaggerItem className="h-full">
+            <Photo src="/images/real-absolvent-les.jpg" alt="Absolvent Autoškoly Jízda ukazuje na výcvikové auto po úspěšné zkoušce" w={960} h={720} />
+          </StaggerItem>
         </StaggerContainer>
 
-        <FadeIn direction="up" className="mt-10 text-center">
+        <FadeIn direction="up" className="mt-10">
           <a
-            href="https://www.google.com/maps/search/Autoškola+Jízda+Rakovník"
+            href={GOOGLE_REVIEWS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border border-[#d1d5db] bg-white px-6 py-3 text-sm font-semibold text-[#111827] shadow-sm hover:border-[#9ca3af] hover:bg-[#f9fafb] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#d1d5db] bg-white px-6 py-3 text-sm font-semibold text-[#111827] transition-colors hover:border-[#9ca3af] hover:bg-[#f9fafb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2"
           >
             <GoogleG size={16} />
-            Zobrazit všech {SITE.reviewCount} recenzí na Google
+            Všech {SITE.reviewCount} recenzí na Google
           </a>
         </FadeIn>
       </div>

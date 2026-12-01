@@ -505,13 +505,14 @@ export const WHY_US = [
   },
 ];
 
+// Native names render on every OS (flag emoji show as "SA", "VN"... on Windows)
 export const LANGUAGES = [
-  { code: "ar", name: "Arabština", flag: "🇸🇦" },
-  { code: "vi", name: "Vietnamština", flag: "🇻🇳" },
-  { code: "ru", name: "Ruština", flag: "🇷🇺" },
-  { code: "en", name: "Angličtina", flag: "🇬🇧" },
-  { code: "zh", name: "Čínština", flag: "🇨🇳" },
-];
+  { code: "ar", name: "Arabština", native: "العربية", dir: "rtl" },
+  { code: "vi", name: "Vietnamština", native: "Tiếng Việt", dir: "ltr" },
+  { code: "ru", name: "Ruština", native: "Русский", dir: "ltr" },
+  { code: "en", name: "Angličtina", native: "English", dir: "ltr" },
+  { code: "zh", name: "Čínština", native: "中文", dir: "ltr" },
+] as const;
 
 export const RESOURCES_EXTERNAL = [
   {

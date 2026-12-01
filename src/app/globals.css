@@ -7,10 +7,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-bricolage), var(--font-geist-sans);
-  --font-serif: var(--font-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), var(--font-onest), ui-sans-serif, sans-serif;
 
   /* Brand teal accent */
   --color-brand: var(--brand);
@@ -107,6 +105,14 @@
     color: #111827;
   }
 
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p, blockquote, li {
+    text-wrap: pretty;
+  }
+
   p {
     line-height: 1.7;
   }
@@ -141,7 +147,7 @@
   border-top: 1px solid #e5e7eb;
 }
 
-/* Testimonials marquee — CSS-only */
+/* Testimonials marquee, CSS-only */
 @keyframes marquee-fwd {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }

@@ -1,16 +1,16 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { m, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { label: "Kurzy", href: "/kurzy" },
-  { label: "Exclusive", href: "/exclusive" },
+  { label: "Cizí jazyky", href: "/exclusive" },
   { label: "Ceník", href: "/cenik" },
   { label: "O nás", href: "/o-nas" },
 ];
@@ -18,19 +18,14 @@ const NAV_LINKS = [
 export default function NavBar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
   const pathname = usePathname();
 
-  useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 8);
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(total > 0 ? (y / total) * 100 : 0);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  // Motion values: the progress bar updates without re-rendering the header
+  const { scrollY, scrollYProgress } = useScroll();
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const next = y > 8;
+    setScrolled((prev) => (prev === next ? prev : next));
+  });
 
   return (
     <header
@@ -41,10 +36,10 @@ export default function NavBar() {
           : "bg-white"
       )}
     >
-      {/* Scroll progress bar (plain div — value-driven, no animation needed) */}
-      <div
-        className="absolute top-0 left-0 h-[2px] bg-[#047857] origin-left"
-        style={{ width: `${progress}%` }}
+      {/* Scroll progress bar */}
+      <m.div
+        className="absolute top-0 left-0 h-[2px] w-full bg-[#047857] origin-left"
+        style={{ scaleX: scrollYProgress }}
         aria-hidden="true"
       />
 

@@ -1,145 +1,125 @@
 "use client";
 
-import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import { m } from "framer-motion";
-import { Star, MapPin, Phone, ArrowRight } from "lucide-react";
+import { Star, Phone, ArrowRight, Pause, Play } from "lucide-react";
 import { SITE } from "@/lib/data";
+import { formatRating } from "@/lib/utils";
 import { RevealLines } from "@/components/ui/motion/TextReveal";
-import { Magnetic } from "@/components/ui/motion/Magnetic";
+
+const GOOGLE_REVIEWS_URL = "https://www.google.com/maps/search/Autoškola+Jízda+Rakovník";
 
 export default function HeroSection() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(true);
+
+  // Reduced motion: keep the still poster, never autoplay
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.pause();
+    }
+  }, []);
+
+  function togglePlayback() {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) video.play();
+    else video.pause();
+  }
+
   return (
     <section
-      className="relative bg-white pt-24 pb-12 lg:pb-20 overflow-hidden"
+      className="relative isolate flex min-h-[640px] items-end overflow-hidden bg-[#0b1f17] pt-16 lg:min-h-[86dvh]"
       aria-labelledby="hero-heading"
     >
-      {/* Diagonal teal panel — desktop only, right side */}
+      {/* Background video (Pexels, free licence) */}
+      <video
+        ref={videoRef}
+        className="absolute inset-0 -z-20 h-full w-full object-cover"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        poster="/video/hero-lesni-cesta-poster.jpg"
+        aria-hidden="true"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      >
+        <source src="/video/hero-lesni-cesta-sm.mp4" type="video/mp4" media="(max-width: 767px)" />
+        <source src="/video/hero-lesni-cesta.mp4" type="video/mp4" />
+      </video>
+
+      {/* Legibility scrim */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none hidden lg:block"
-        style={{
-          background: "#f0fdf4",
-          clipPath: "polygon(54% 0%, 100% 0%, 100% 100%, 42% 100%)",
-        }}
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-[#06140e]/90 via-[#06140e]/45 to-[#06140e]/20 lg:bg-gradient-to-r lg:from-[#06140e]/85 lg:via-[#06140e]/50 lg:to-transparent"
       />
 
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 items-center">
-
-          {/* LEFT — text (single calm entrance) */}
-          <m.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="pt-8 pb-8 lg:py-0"
+      <div className="mx-auto w-full max-w-6xl px-4 pb-14 pt-24 sm:px-6 lg:px-8 lg:pb-20">
+        <m.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-2xl"
+        >
+          <a
+            href={GOOGLE_REVIEWS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-white/90 hover:text-white"
           >
-            {/* Rating pill */}
-            <div className="inline-flex items-center gap-2 bg-white border border-[#e5e7eb] shadow-sm text-[#111827] text-sm font-semibold px-3 py-1.5 rounded-full mb-8">
-              <span className="flex" aria-hidden="true">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} size={13} className="fill-gold text-gold" />
-                ))}
-              </span>
-              101× hodnocení 5,0 na Google
-            </div>
+            <span className="flex" aria-hidden="true">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star key={i} size={14} className="fill-gold text-gold" />
+              ))}
+            </span>
+            {formatRating(SITE.googleRating)} z {SITE.reviewCount} recenzí na Google
+          </a>
 
-            {/* Headline */}
-            <h1
-              id="hero-heading"
-              className="text-[3.25rem] sm:text-[4.5rem] lg:text-[5.25rem] font-extrabold text-[#111827] tracking-[-0.03em] leading-[0.92] mb-7"
+          <h1
+            id="hero-heading"
+            className="mb-6 text-[2.75rem] font-extrabold leading-[0.98] tracking-[-0.03em] text-white sm:text-6xl lg:text-[4.5rem]"
+          >
+            <RevealLines delay={0.12} stagger={0.1}>
+              {["Řidičský průkaz", "v klidu a bez stresu."]}
+            </RevealLines>
+          </h1>
+
+          <p className="mb-9 max-w-xl text-[1.0625rem] leading-relaxed text-white/85 sm:text-lg">
+            Rakovnická autoškola s&nbsp;trpělivým instruktorem. Učíme česky i&nbsp;arabsky,
+            vietnamsky, rusky, anglicky a&nbsp;čínsky.
+          </p>
+
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <a
+              href="/kontakt"
+              className="group inline-flex items-center justify-center gap-2 rounded-lg bg-white px-7 py-3.5 text-base font-semibold text-[#065f46] transition-colors hover:bg-[#ecfdf5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#06140e] active:scale-[0.98]"
             >
-              <RevealLines delay={0.12} stagger={0.1}>
-                {[
-                  "Řidičský průkaz",
-                  <>
-                    <span className="font-serif italic font-normal text-[#047857] tracking-[-0.01em]">
-                      s jistotou
-                    </span>{" "}
-                    v Rakovníku.
-                  </>,
-                ]}
-              </RevealLines>
-            </h1>
-
-            {/* Sub-headline */}
-            <p className="text-[1.0625rem] text-[#4b5563] leading-relaxed mb-8 max-w-md">
-              Individuální přístup, moderní klimatizovaná vozidla a výuka i v cizích jazycích.
-              Více než sto absolventů, každý s pětihvězdičkovým hodnocením.
-            </p>
-
-            {/* CTAs — clear primary vs secondary */}
-            <div className="flex flex-col sm:flex-row gap-3 mb-8">
-              <Magnetic strength={7}>
-                <a
-                  href="/kontakt"
-                  className="group inline-flex w-full items-center justify-center gap-2 bg-[#047857] text-white text-[1rem] font-semibold px-7 py-3.5 rounded-lg shadow-sm hover:bg-[#065f46] hover:shadow-md hover:shadow-[#047857]/20 transition-all hover:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2"
-                >
-                  Chci začít jezdit
-                  <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
-                </a>
-              </Magnetic>
-              <a
-                href={`tel:${SITE.phonePlain}`}
-                className="inline-flex items-center justify-center gap-2 border border-[#d1d5db] bg-white text-[#111827] text-[1rem] font-semibold px-7 py-3.5 rounded-lg hover:bg-[#f9fafb] hover:border-[#9ca3af] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2"
-              >
-                <Phone size={16} aria-hidden="true" />
-                {SITE.phone}
-              </a>
-            </div>
-
-            {/* Location */}
-            <p className="flex items-center gap-1.5 text-sm text-[#6b7280]">
-              <MapPin size={14} className="text-[#047857] shrink-0" aria-hidden="true" />
-              {SITE.address}, {SITE.city} {SITE.zip}
-            </p>
-          </m.div>
-
-          {/* RIGHT — photo (natural aspect ratio, no crop) */}
-          <m.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15, duration: 0.55, ease: "easeOut" }}
-            className="relative flex items-end justify-center lg:justify-end"
-          >
-            <div className="relative w-full max-w-[560px]">
-              <div className="relative overflow-hidden rounded-2xl shadow-2xl">
-                <Image
-                  src="/images/jizda2.png"
-                  alt="Instruktor Autoškoly Jízda s žákem před autoškolou"
-                  width={1344}
-                  height={768}
-                  className="w-full h-auto"
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 560px"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/30 to-transparent"
-                />
-              </div>
-
-              {/* Floating rating badge */}
-              <m.div
-                initial={{ opacity: 0, y: 12, scale: 0.94 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ delay: 0.55, type: "spring", stiffness: 220, damping: 20, mass: 0.6 }}
-                className="absolute -bottom-4 left-4 sm:-left-4 bg-white rounded-xl shadow-lg border border-[#e5e7eb] px-4 py-3 flex items-center gap-3"
-              >
-                <p className="text-2xl font-extrabold text-[#111827] leading-none">5,0</p>
-                <div>
-                  <span className="flex" aria-hidden="true">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} size={12} className="fill-gold text-gold" />
-                    ))}
-                  </span>
-                  <p className="text-xs text-[#6b7280] mt-0.5">101 recenzí</p>
-                </div>
-              </m.div>
-            </div>
-          </m.div>
-
-        </div>
+              Chci začít jezdit
+              <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+            </a>
+            <a
+              href={`tel:${SITE.phonePlain}`}
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/40 bg-black/20 px-7 py-3.5 text-base font-semibold text-white backdrop-blur-sm transition-colors hover:bg-black/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#06140e] active:scale-[0.98]"
+            >
+              <Phone size={16} aria-hidden="true" />
+              {SITE.phone}
+            </a>
+          </div>
+        </m.div>
       </div>
+
+      <button
+        type="button"
+        onClick={togglePlayback}
+        className="absolute bottom-4 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-black/35 text-white/90 backdrop-blur-sm transition-colors hover:bg-black/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:bottom-6 sm:right-6"
+        aria-label={playing ? "Pozastavit video na pozadí" : "Přehrát video na pozadí"}
+      >
+        {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
+      </button>
     </section>
   );
 }

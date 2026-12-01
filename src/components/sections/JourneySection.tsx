@@ -8,12 +8,12 @@ import {
   useReducedMotion,
   type MotionValue,
 } from "framer-motion";
-import { ClipboardCheck, BookOpen, Car, BadgeCheck } from "lucide-react";
 import { Reveal } from "@/components/ui/motion/Reveal";
 import { TextReveal } from "@/components/ui/motion/TextReveal";
+import { cz } from "@/lib/utils";
 
 /**
- * JourneySection — a tasteful adaptation of the scroll-linked stroke effect.
+ * JourneySection: a tasteful adaptation of the scroll-linked stroke effect.
  * A single teal line draws itself down the page as you scroll through the four
  * real steps to a licence, with each node lighting up as the draw reaches it.
  *
@@ -24,22 +24,18 @@ import { TextReveal } from "@/components/ui/motion/TextReveal";
 
 const STEPS = [
   {
-    Icon: ClipboardCheck,
     label: "Zápis",
-    body: "Ozvěte se a vyberte termín. Žádné fronty ani čekání — začínáme podle vás.",
+    body: "Ozvěte se a vyberte termín. Žádné fronty ani čekání, začínáme podle vás.",
   },
   {
-    Icon: BookOpen,
     label: "Teorie",
     body: "Moderní výuka pravidel a příprava na testy. V češtině i v cizím jazyce.",
   },
   {
-    Icon: Car,
     label: "Jízdy",
     body: "Klidný instruktor, klimatizovaná vozidla a tempo přizpůsobené přesně vám.",
   },
   {
-    Icon: BadgeCheck,
     label: "Zkouška",
     body: "Připravíme vás s jistotou. Vysoká úspěšnost u zkoušek napoprvé.",
   },
@@ -80,8 +76,7 @@ export default function JourneySection() {
             Vaše cesta k řidičáku
           </TextReveal>
           <p className="mt-4 text-[1.0625rem] leading-relaxed text-[#6b7280]">
-            Čtyři klidné kroky od prvního telefonu po samostatné jízdy. Bez stresu,
-            vlastním tempem.
+            {cz("Čtyři kroky od prvního telefonu po řidičák v ruce.")}
           </p>
         </Reveal>
 
@@ -99,15 +94,11 @@ export default function JourneySection() {
               className="absolute inset-x-0 top-0 h-full origin-top bg-[#047857]"
               style={{ scaleY: reduce ? 1 : fillScale }}
             />
-            {/* soft draw-tip that trails the scroll */}
+            {/* draw-tip that trails the scroll */}
             {!reduce && (
               <m.div
-                className="absolute left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#047857]"
-                style={{
-                  top: tipTop,
-                  opacity: tipOpacity,
-                  boxShadow: "0 0 16px 4px rgba(4,120,87,0.45)",
-                }}
+                className="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#047857] ring-4 ring-[#047857]/15"
+                style={{ top: tipTop, opacity: tipOpacity }}
               />
             )}
           </div>
@@ -135,7 +126,6 @@ function Step({
   total,
   scrollYProgress,
   reduce,
-  Icon,
   label,
   body,
 }: {
@@ -143,7 +133,6 @@ function Step({
   total: number;
   scrollYProgress: MotionValue<number>;
   reduce: boolean;
-  Icon: React.ElementType;
   label: string;
   body: string;
 }) {
@@ -158,7 +147,7 @@ function Step({
   const nodeColor = useTransform(
     scrollYProgress,
     [threshold - 0.08, threshold],
-    ["#9ca3af", "#ffffff"]
+    ["#6b7280", "#ffffff"]
   );
   const nodeBorder = useTransform(
     scrollYProgress,
@@ -193,18 +182,12 @@ function Step({
         }
       >
         <div
-          className={`group inline-flex max-w-md flex-col gap-3 ${
+          className={`inline-flex max-w-md flex-col gap-2 ${
             alignRight ? "" : "md:ml-auto md:items-end"
           }`}
         >
-          <span
-            className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f0fdf4] transition-colors group-hover:bg-[#dcfce7]"
-            aria-hidden="true"
-          >
-            <Icon size={22} className="text-[#047857]" />
-          </span>
-          <h3 className="text-xl font-bold text-[#111827]">{label}</h3>
-          <p className="text-[0.9375rem] leading-relaxed text-[#6b7280]">{body}</p>
+          <h3 className="text-2xl font-bold text-[#111827]">{label}</h3>
+          <p className="text-base leading-relaxed text-[#4b5563]">{cz(body)}</p>
         </div>
       </Reveal>
     </li>

@@ -1,118 +1,86 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Car, Globe, PhoneCall, ArrowRight } from "lucide-react";
-import { StaggerContainer, StaggerItem } from "@/components/ui/FadeIn";
+import { ArrowRight } from "lucide-react";
+import { LANGUAGES } from "@/lib/data";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { SpotlightCard } from "@/components/ui/motion/SpotlightCard";
-
-const PATHS = [
-  {
-    href: "/kurzy",
-    Icon: Car,
-    label: "Kurzy",
-    desc: "Kompletní kurz řidičského průkazu skupiny B. Klidný instruktor, klimatizovaná vozidla, individuální přístup a vysoká úspěšnost u zkoušek.",
-    cta: "Zjistit více",
-    highlighted: false,
-    badge: null,
-  },
-  {
-    href: "/exclusive",
-    Icon: Globe,
-    label: "Výuka v cizím jazyce",
-    desc: "Specializujeme se na řidiče-cizince. Arabština, vietnamština, ruština, angličtina, čínština. Tlumočník zajištěn v ceně.",
-    cta: "Exclusive & VIP",
-    highlighted: true,
-    badge: "Výlučná specialita",
-  },
-  {
-    href: "/kontakt",
-    Icon: PhoneCall,
-    label: "Zapsat se dnes",
-    desc: "Volejte kdykoliv, bez čekání a bez fronty. Zapište se ihned a začněte jezdit dle vašeho vlastního tempa.",
-    cta: "Kontaktovat nás",
-    highlighted: false,
-    badge: null,
-  },
-];
 
 export default function CorePathsSection() {
   return (
-    <section
-      className="bg-[#f9fafb] py-20 sm:py-28"
-      aria-labelledby="paths-heading"
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <FadeIn direction="up" className="max-w-2xl mb-14">
-          <p className="text-sm font-semibold text-[#047857] uppercase tracking-widest mb-3">
-            Co pro vás máme
-          </p>
+    <section className="bg-[#f9fafb] py-20 sm:py-28" aria-labelledby="paths-heading">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <FadeIn direction="up" className="mb-12 max-w-2xl">
           <h2
             id="paths-heading"
-            className="text-3xl sm:text-5xl font-bold text-[#111827] tracking-tight"
+            className="text-3xl font-bold tracking-tight text-[#111827] sm:text-5xl"
           >
-            Vyberte si svou cestu
+            Vyberte si kurz
           </h2>
-          <p className="mt-4 text-[1.0625rem] text-[#6b7280] leading-relaxed">
-            Ať jste místní, cizinec nebo hledáte dárkový kurz. Máme řešení přesně pro vás.
-          </p>
         </FadeIn>
 
-        <StaggerContainer
-          staggerDelay={0.12}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6"
-        >
-          {PATHS.map(({ href, Icon, label, desc, cta, highlighted, badge }) => (
-            <StaggerItem key={href} className="h-full">
-              <SpotlightCard className="h-full rounded-xl">
-              <article
-                className={`relative flex flex-col rounded-xl border h-full p-8 transition-shadow hover:shadow-md ${
-                  highlighted
-                    ? "border-[#047857] bg-white ring-1 ring-[#047857]"
-                    : "border-[#e5e7eb] bg-white"
-                }`}
-              >
-                {badge && (
-                  <span className="absolute -top-3 left-6 text-[11px] font-semibold bg-[#047857] text-white px-2.5 py-0.5 rounded-full">
-                    {badge}
-                  </span>
-                )}
-
-                <div
-                  className={`w-11 h-11 flex items-center justify-center rounded-lg mb-5 ${
-                    highlighted ? "bg-[#047857]" : "bg-[#f0fdf4]"
-                  }`}
-                >
-                  <Icon
-                    size={20}
-                    className={highlighted ? "text-white" : "text-[#047857]"}
-                    aria-hidden="true"
-                  />
-                </div>
-
-                <h3 className="text-xl font-bold text-[#111827] mb-3">{label}</h3>
-                <p className="text-[#6b7280] text-[0.9375rem] leading-relaxed flex-1">
-                  {desc}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          {/* Group B course, the real school car */}
+          <FadeIn direction="up" className="lg:col-span-7">
+            <Link
+              href="/kurzy"
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#e5e7eb] bg-white transition-colors hover:border-[#047857]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2"
+            >
+              <div className="relative aspect-[16/9] overflow-hidden bg-[#e5e7eb]">
+                <Image
+                  src="/images/real-fabia-leto.jpg"
+                  alt="Výcvikové vozidlo Autoškoly Jízda, modrá Škoda Fabia s označením L"
+                  fill
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                  sizes="(max-width: 1024px) 100vw, 640px"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-7 sm:p-8">
+                <h3 className="mb-3 text-2xl font-bold text-[#111827]">Kurz skupiny B</h3>
+                <p className="max-w-[52ch] flex-1 text-[0.9375rem] leading-relaxed text-[#4b5563]">
+                  Kompletní kurz od zápisu po zkoušku na magistrátu. Teorie na učebně,
+                  jízdy ráno, odpoledne i&nbsp;večer podle vašich možností.
                 </p>
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#047857]">
+                  Prohlédnout kurzy
+                  <ArrowRight size={15} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </Link>
+          </FadeIn>
 
-                <Link
-                  href={href}
-                  className={`mt-7 inline-flex items-center gap-2 text-sm font-semibold transition-colors group ${
-                    highlighted
-                      ? "text-[#047857] hover:text-[#065f46]"
-                      : "text-[#374151] hover:text-[#047857]"
-                  }`}
-                >
-                  {cta}
-                  <ArrowRight
-                    size={15}
-                    aria-hidden="true"
-                    className="transition-transform group-hover:translate-x-0.5"
-                  />
-                </Link>
-              </article>
-              </SpotlightCard>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
+          {/* Foreign-language teaching: the languages themselves are the visual */}
+          <FadeIn direction="up" delay={0.1} className="lg:col-span-5">
+            <Link
+              href="/exclusive"
+              className="group flex h-full flex-col rounded-2xl bg-[#064e3b] p-7 text-white transition-colors hover:bg-[#065f46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 sm:p-8"
+            >
+              <ul className="mb-8 flex flex-col gap-1" aria-label="Jazyky výuky">
+                {LANGUAGES.map((lang) => (
+                  <li
+                    key={lang.code}
+                    className="flex items-baseline justify-between gap-4 border-b border-white/10 py-2.5 last:border-b-0"
+                  >
+                    <span
+                      lang={lang.code}
+                      dir={lang.dir}
+                      className="text-2xl font-semibold leading-tight sm:text-[1.75rem]"
+                    >
+                      {lang.native}
+                    </span>
+                    <span className="text-sm text-[#a7f3d0]">{lang.name}</span>
+                  </li>
+                ))}
+              </ul>
+              <h3 className="mb-3 text-2xl font-bold text-white">Výuka v&nbsp;cizím jazyce</h3>
+              <p className="flex-1 text-[0.9375rem] leading-relaxed text-[#d1fae5]">
+                Tlumočník je v&nbsp;ceně, od teorie přes jízdy až po zkoušku.
+              </p>
+              <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white">
+                Ceny a&nbsp;podmínky
+                <ArrowRight size={15} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          </FadeIn>
+        </div>
       </div>
     </section>
   );

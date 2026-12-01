@@ -4,7 +4,7 @@ import { SITE } from "@/lib/data";
 
 const LINKS = [
   { label: "Kurzy", href: "/kurzy" },
-  { label: "Exclusive", href: "/exclusive" },
+  { label: "Cizí jazyky", href: "/exclusive" },
   { label: "Ceník", href: "/cenik" },
   { label: "O nás", href: "/o-nas" },
   { label: "Pro studenty", href: "/studenti" },
@@ -44,7 +44,7 @@ export default function FooterSection() {
 
           {/* Nav */}
           <nav aria-label="Patičková navigace">
-            <p className="text-xs font-semibold uppercase tracking-widest text-gray-500 mb-4">
+            <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">
               Navigace
             </p>
             <ul className="flex flex-col gap-2.5">
@@ -63,7 +63,7 @@ export default function FooterSection() {
 
           {/* External links */}
           <nav aria-label="Užitečné odkazy">
-            <p className="text-xs font-semibold uppercase tracking-widest text-gray-500 mb-4">
+            <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">
               Užitečné odkazy
             </p>
             <ul className="flex flex-col gap-2.5">
@@ -84,9 +84,9 @@ export default function FooterSection() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
           <p>
-            &copy; {new Date().getFullYear()} {SITE.name}. Všechna práva vyhrazena.
+            &copy; {new Date().getFullYear()} {SITE.name} Všechna práva vyhrazena.
           </p>
           <p>
             Bankovní spojení: {SITE.bankAccount} ({SITE.bankName})

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Check, ArrowRight, Star } from "lucide-react";
+import { Check, ArrowRight } from "lucide-react";
 import { LANGUAGES, PRICING_TIERS } from "@/lib/data";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/FadeIn";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Exclusive — Výuka v cizím jazyce",
+  title: "Výuka v cizím jazyce",
   description:
     "Výcvik řidičského průkazu skupiny B v arabštině, vietnamštině, ruštině, angličtině nebo čínštině. Rakovník. Tlumočník zajištěn, prioritní termíny.",
 };
@@ -37,28 +37,14 @@ export default function ExclusivePage() {
         className="relative bg-white pt-24 pb-20 sm:pb-28 overflow-hidden"
         aria-labelledby="exclusive-heading"
       >
-        {/* Teal radial glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 60% 50% at 70% 50%, rgba(4,120,87,0.07) 0%, transparent 70%)",
-          }}
-        />
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <FadeIn direction="up">
-              <div className="inline-flex items-center gap-2 bg-[#f0fdf4] border border-[#bbf7d0] text-[#065f46] text-sm font-semibold px-3 py-1.5 rounded-full mb-6">
-                <Star size={12} className="fill-[#047857] text-[#047857]" aria-hidden="true" />
-                Výlučná specialita Autoškoly Jízda
-              </div>
               <h1
                 id="exclusive-heading"
                 className="text-4xl sm:text-5xl font-bold text-[#111827] tracking-tight leading-[1.1] mb-6"
               >
-                Výcvik v{" "}
-                <span className="font-serif italic font-normal text-[#047857]">cizím jazyce</span>
+                Výcvik v&nbsp;cizím jazyce
               </h1>
               <p className="text-[1.125rem] text-[#4b5563] leading-relaxed mb-8 max-w-md">
                 Jediná autoškola v Rakovníku specializovaná na řidiče-cizince. Zajistíme
@@ -70,8 +56,8 @@ export default function ExclusivePage() {
                     key={lang.code}
                     className="inline-flex items-center gap-1.5 bg-[#f0fdf4] border border-[#bbf7d0] text-[#065f46] text-sm font-semibold px-3 py-1.5 rounded-full"
                   >
-                    <span aria-hidden="true">{lang.flag}</span>
-                    {lang.name}
+                    <span lang={lang.code} dir={lang.dir}>{lang.native}</span>
+                    <span className="font-normal text-[#047857]">{lang.name}</span>
                   </span>
                 ))}
               </div>
@@ -109,9 +95,6 @@ export default function ExclusivePage() {
       <section className="bg-[#f9fafb] py-20 sm:py-24" aria-labelledby="process-heading">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn direction="up" className="max-w-2xl mb-12">
-            <p className="text-sm font-semibold text-[#047857] uppercase tracking-widest mb-3">
-              Jak fungujeme
-            </p>
             <h2
               id="process-heading"
               className="text-3xl sm:text-4xl font-bold text-[#111827]"
@@ -136,9 +119,6 @@ export default function ExclusivePage() {
       <section className="bg-white py-20 sm:py-28" aria-labelledby="exclusive-pricing-heading">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn direction="up" className="max-w-2xl mb-14">
-            <p className="text-sm font-semibold text-[#047857] uppercase tracking-widest mb-3">
-              Ceník
-            </p>
             <h2
               id="exclusive-pricing-heading"
               className="text-3xl sm:text-4xl font-bold text-[#111827]"
@@ -160,8 +140,8 @@ export default function ExclusivePage() {
                     className={cn(
                       "relative flex flex-col rounded-2xl border p-8 h-full",
                       dark
-                        ? "border-[#111827] bg-[#111827] text-white shadow-xl"
-                        : "border-[#047857] bg-white shadow-md ring-1 ring-[#047857]"
+                        ? "border-[#064e3b] bg-[#064e3b] text-white"
+                        : "border-[#047857] bg-white ring-1 ring-[#047857]"
                     )}
                   >
                     {tier.badge && (
@@ -169,7 +149,7 @@ export default function ExclusivePage() {
                         <span
                           className={cn(
                             "text-[11px] font-semibold px-2.5 py-0.5 rounded-full",
-                            dark ? "bg-gold text-[#111827]" : "bg-[#047857] text-white"
+                            dark ? "bg-white text-[#065f46]" : "bg-[#047857] text-white"
                           )}
                         >
                           {tier.badge}
@@ -179,7 +159,7 @@ export default function ExclusivePage() {
                     <p
                       className={cn(
                         "text-xs font-semibold uppercase tracking-widest mb-1",
-                        dark ? "text-gold" : "text-[#6b7280]"
+                        dark ? "text-[#a7f3d0]" : "text-[#6b7280]"
                       )}
                     >
                       Skupina B, cizí jazyk
@@ -195,7 +175,7 @@ export default function ExclusivePage() {
                     >
                       {formatPrice(tier.price)}
                     </p>
-                    <p className={cn("text-sm mb-6 leading-relaxed", dark ? "text-gray-300" : "text-[#6b7280]")}>
+                    <p className={cn("text-sm mb-6 leading-relaxed", dark ? "text-[#d1fae5]" : "text-[#6b7280]")}>
                       {tier.description}
                     </p>
 
@@ -203,11 +183,11 @@ export default function ExclusivePage() {
                       {tier.features.map((f) => (
                         <li
                           key={f}
-                          className={cn("flex items-start gap-2.5 text-sm", dark ? "text-gray-200" : "text-[#374151]")}
+                          className={cn("flex items-start gap-2.5 text-sm", dark ? "text-white" : "text-[#374151]")}
                         >
                           <Check
                             size={15}
-                            className={cn("mt-0.5 shrink-0", dark ? "text-gold" : "text-[#047857]")}
+                            className={cn("mt-0.5 shrink-0", dark ? "text-[#6ee7b7]" : "text-[#047857]")}
                             aria-hidden="true"
                           />
                           <span>{f}</span>
@@ -220,7 +200,7 @@ export default function ExclusivePage() {
                       className={cn(
                         "mt-auto block text-center text-sm font-semibold py-3 px-4 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
                         dark
-                          ? "bg-gold text-[#111827] hover:bg-[#fbbf24] focus-visible:ring-gold"
+                          ? "bg-white text-[#065f46] hover:bg-[#ecfdf5] focus-visible:ring-white"
                           : "bg-[#047857] text-white hover:bg-[#065f46] focus-visible:ring-[#047857]"
                       )}
                     >
@@ -258,8 +238,8 @@ export default function ExclusivePage() {
             {LANGUAGES.map((lang) => (
               <StaggerItem key={lang.code}>
                 <div className="flex flex-col items-center gap-2 bg-white rounded-xl border border-[#bbf7d0] px-8 py-6 shadow-sm min-w-[120px]">
-                  <span className="text-4xl" aria-hidden="true">{lang.flag}</span>
-                  <span className="text-sm font-semibold text-[#111827]">{lang.name}</span>
+                  <span lang={lang.code} dir={lang.dir} className="text-3xl font-semibold text-[#111827]">{lang.native}</span>
+                  <span className="text-sm text-[#4b5563]">{lang.name}</span>
                 </div>
               </StaggerItem>
             ))}

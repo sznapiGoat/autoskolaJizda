@@ -14,7 +14,7 @@ export default function ContactForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Zpráva z webu — ${form.name}`);
+    const subject = encodeURIComponent(`Zpráva z webu: ${form.name}`);
     const body = encodeURIComponent(
       `Jméno: ${form.name}\nKontakt: ${form.contact}\n\nZpráva:\n${form.message}`
     );
@@ -60,7 +60,7 @@ export default function ContactForm() {
           required
           value={form.name}
           onChange={handleChange}
-          className="w-full rounded-md border border-[#e5e7eb] bg-white px-4 py-2.5 text-[#111827] text-sm placeholder-[#9ca3af] focus:border-[#047857] focus:outline-none focus:ring-2 focus:ring-[#047857]/20 transition-colors"
+          className="w-full rounded-md border border-[#e5e7eb] bg-white px-4 py-2.5 text-[#111827] text-base placeholder-[#6b7280] focus:border-[#047857] focus:outline-none focus:ring-2 focus:ring-[#047857]/20 transition-colors"
           placeholder="Jan Novák"
         />
       </div>
@@ -78,7 +78,7 @@ export default function ContactForm() {
           required
           value={form.contact}
           onChange={handleChange}
-          className="w-full rounded-md border border-[#e5e7eb] bg-white px-4 py-2.5 text-[#111827] text-sm placeholder-[#9ca3af] focus:border-[#047857] focus:outline-none focus:ring-2 focus:ring-[#047857]/20 transition-colors"
+          className="w-full rounded-md border border-[#e5e7eb] bg-white px-4 py-2.5 text-[#111827] text-base placeholder-[#6b7280] focus:border-[#047857] focus:outline-none focus:ring-2 focus:ring-[#047857]/20 transition-colors"
           placeholder="+420 000 000 000"
         />
       </div>
@@ -88,7 +88,7 @@ export default function ContactForm() {
           className="block text-sm font-medium text-[#374151] mb-1.5"
         >
           Zpráva{" "}
-          <span className="text-[#9ca3af] font-normal">(volitelné)</span>
+          <span className="text-[#6b7280] font-normal">(volitelné)</span>
         </label>
         <textarea
           id="message"
@@ -96,7 +96,7 @@ export default function ContactForm() {
           rows={4}
           value={form.message}
           onChange={handleChange}
-          className="w-full rounded-md border border-[#e5e7eb] bg-white px-4 py-2.5 text-[#111827] text-sm placeholder-[#9ca3af] focus:border-[#047857] focus:outline-none focus:ring-2 focus:ring-[#047857]/20 transition-colors resize-none"
+          className="w-full rounded-md border border-[#e5e7eb] bg-white px-4 py-2.5 text-[#111827] text-base placeholder-[#6b7280] focus:border-[#047857] focus:outline-none focus:ring-2 focus:ring-[#047857]/20 transition-colors resize-none"
           placeholder="Chci se zapsat do kurzu skupiny B. Kdy je nejbližší termín?"
         />
       </div>

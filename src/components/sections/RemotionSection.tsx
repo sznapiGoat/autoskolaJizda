@@ -5,7 +5,7 @@ import { PromoVideo } from "@/remotion/PromoVideo";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { SITE, LANGUAGES } from "@/lib/data";
 
-const LANG_PROPS = LANGUAGES.map((l) => `${l.flag}|${l.name}`);
+const LANG_PROPS = LANGUAGES.map((l) => `${l.native}|${l.name}`);
 
 export default function RemotionSection() {
   return (

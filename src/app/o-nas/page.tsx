@@ -8,7 +8,7 @@ import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/FadeIn";
 export const metadata: Metadata = {
   title: "O nás",
   description:
-    "Autoškola Jízda Rakovník — kdo jsme, jak pracujeme a proč nám důvěřuje přes 101 absolventů. Individuální přístup, moderní vozidla, výuka i v cizích jazycích.",
+    "Autoškola Jízda Rakovník: kdo jsme, jak pracujeme a proč nám důvěřuje přes 101 absolventů. Individuální přístup, moderní vozidla, výuka i v cizích jazycích.",
 };
 
 const VALUES = [
@@ -41,16 +41,6 @@ export default function ONasPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Text */}
             <FadeIn direction="up">
-              {/* Rating pill */}
-              <div className="inline-flex items-center gap-2 bg-[#f0fdf4] border border-[#bbf7d0] text-[#065f46] text-sm font-semibold px-3 py-1.5 rounded-full mb-6">
-                <span className="flex" aria-hidden="true">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} size={12} className="fill-gold text-gold" />
-                  ))}
-                </span>
-                {SITE.reviewCount}× hodnocení 5,0 na Google
-              </div>
-
               <h1
                 id="o-nas-heading"
                 className="text-4xl sm:text-5xl font-bold text-[#111827] tracking-tight leading-[1.1] mb-6"
@@ -87,7 +77,7 @@ export default function ONasPage() {
               <div className="relative rounded-2xl overflow-hidden shadow-xl">
                 <Image
                   src="/images/jizda1.jpg"
-                  alt="Výcvikové vozidlo Autoškoly Jízda — Škoda Fabia s označením L"
+                  alt="Výcvikové vozidlo Autoškoly Jízda, Škoda Fabia s označením L"
                   width={900}
                   height={600}
                   className="w-full h-auto object-cover"
@@ -115,9 +105,6 @@ export default function ONasPage() {
       <section className="bg-[#f9fafb] py-20 sm:py-24" aria-labelledby="values-heading">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn direction="up" className="max-w-2xl mb-12">
-            <p className="text-sm font-semibold text-[#047857] uppercase tracking-widest mb-3">
-              Naše hodnoty
-            </p>
             <h2
               id="values-heading"
               className="text-3xl sm:text-4xl font-bold text-[#111827]"
@@ -129,10 +116,10 @@ export default function ONasPage() {
             {VALUES.map(({ Icon, title, body }) => (
               <StaggerItem key={title}>
                 <div className="flex flex-col rounded-xl border border-[#e5e7eb] bg-white p-8 h-full">
-                  <div className="w-11 h-11 flex items-center justify-center rounded-lg bg-[#f0fdf4] mb-5">
-                    <Icon size={20} className="text-[#047857]" aria-hidden="true" />
-                  </div>
-                  <h3 className="text-lg font-bold text-[#111827] mb-3">{title}</h3>
+                  <h3 className="flex items-center gap-2.5 text-lg font-bold text-[#111827] mb-3">
+                    <Icon size={20} className="shrink-0 text-[#047857]" aria-hidden="true" />
+                    {title}
+                  </h3>
                   <p className="text-[#6b7280] text-sm leading-relaxed">{body}</p>
                 </div>
               </StaggerItem>
@@ -145,9 +132,6 @@ export default function ONasPage() {
       <section className="bg-white py-16 sm:py-20" aria-labelledby="langs-heading">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn direction="up" className="max-w-2xl mb-10">
-            <p className="text-sm font-semibold text-[#047857] uppercase tracking-widest mb-3">
-              Výlučná specialita
-            </p>
             <h2
               id="langs-heading"
               className="text-2xl sm:text-3xl font-bold text-[#111827] mb-4"
@@ -162,9 +146,9 @@ export default function ONasPage() {
           <StaggerContainer staggerDelay={0.08} className="flex flex-wrap gap-4">
             {LANGUAGES.map((lang) => (
               <StaggerItem key={lang.code}>
-                <div className="flex items-center gap-3 bg-[#f0fdf4] border border-[#bbf7d0] rounded-xl px-5 py-3.5">
-                  <span className="text-2xl" aria-hidden="true">{lang.flag}</span>
-                  <span className="text-sm font-semibold text-[#065f46]">{lang.name}</span>
+                <div className="flex items-baseline gap-3 bg-[#f0fdf4] border border-[#bbf7d0] rounded-xl px-5 py-3.5">
+                  <span lang={lang.code} dir={lang.dir} className="text-xl font-semibold text-[#111827]">{lang.native}</span>
+                  <span className="text-sm text-[#065f46]">{lang.name}</span>
                 </div>
               </StaggerItem>
             ))}
@@ -174,7 +158,7 @@ export default function ONasPage() {
               href="/exclusive"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#047857] hover:text-[#065f46] transition-colors"
             >
-              Kurzy Exclusive a VIP →
+              Výuka v cizím jazyce →
             </Link>
           </FadeIn>
         </div>
@@ -184,9 +168,6 @@ export default function ONasPage() {
       <section className="bg-[#f9fafb] py-20 sm:py-24" aria-labelledby="galerie-heading">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn direction="up" className="max-w-2xl mb-12">
-            <p className="text-sm font-semibold text-[#047857] uppercase tracking-widest mb-3">
-              Naše výuka
-            </p>
             <h2
               id="galerie-heading"
               className="text-3xl sm:text-4xl font-bold text-[#111827] mb-4"

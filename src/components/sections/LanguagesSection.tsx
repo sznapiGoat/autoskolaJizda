@@ -53,7 +53,7 @@ export default function LanguagesSection() {
                     className="flex items-center gap-3 text-[1rem] text-[#111827] font-medium"
                   >
                     <span className="text-2xl leading-none" aria-hidden="true">
-                      {lang.flag}
+                      {lang.native}
                     </span>
                     <span>{lang.name}</span>
                   </li>
@@ -89,7 +89,7 @@ export default function LanguagesSection() {
                   aria-label={lang.name}
                 >
                   <span className="text-4xl leading-none" aria-hidden="true">
-                    {lang.flag}
+                    {lang.native}
                   </span>
                   <span className="text-sm font-semibold text-[#111827] text-center">
                     {lang.name}

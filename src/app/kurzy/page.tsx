@@ -7,7 +7,7 @@ import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/FadeIn";
 export const metadata: Metadata = {
   title: "Kurzy",
   description:
-    "Kurzy řidičských průkazů — Autoškola Jízda Rakovník. Skupina B, L17 mentoring, kondiční jízdy, výuka v cizích jazycích.",
+    "Kurzy řidičských průkazů v Autoškole Jízda Rakovník. Skupina B, L17 mentoring, kondiční jízdy, výuka v cizích jazycích.",
 };
 
 const INCLUDED = [
@@ -74,24 +74,20 @@ export default function KurzyPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <FadeIn direction="up">
-              <p className="text-sm font-semibold text-[#047857] uppercase tracking-widest mb-3">
-                Naše nabídka
-              </p>
               <h1
                 id="kurzy-heading"
                 className="text-4xl sm:text-5xl font-bold text-[#111827] tracking-tight leading-[1.08] mb-5"
               >
-                Kurzy řidičských{" "}
-                <span className="font-serif italic font-normal text-[#047857]">průkazů</span>
+                Kurzy řidičských průkazů
               </h1>
               <p className="text-[1.0625rem] text-[#4b5563] leading-relaxed mb-8 max-w-md">
-                Nabízíme kurzy skupiny B, výuku v cizích jazycích, L17 mentoring
-                a kondiční jízdy. Výcvik probíhá v Rakovníku a okolí — vlastním tempem,
-                s klidným instruktorem.
+                Nabízíme kurzy skupiny B, výuku v&nbsp;cizích jazycích, L17 mentoring
+                a&nbsp;kondiční jízdy. Výcvik probíhá v&nbsp;Rakovníku a&nbsp;okolí, vlastním tempem
+                a&nbsp;s&nbsp;klidným instruktorem.
               </p>
               <Link
                 href="/kontakt"
-                className="group inline-flex items-center gap-2 bg-[#047857] text-white text-[1rem] font-semibold px-7 py-3.5 rounded-lg shadow-sm hover:bg-[#065f46] hover:shadow-md transition-all hover:gap-3"
+                className="group inline-flex items-center gap-2 bg-[#047857] text-white text-[1rem] font-semibold px-7 py-3.5 rounded-lg shadow-sm hover:bg-[#065f46] transition-colors active:scale-[0.98]"
               >
                 Zapsat se do kurzu
                 <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />

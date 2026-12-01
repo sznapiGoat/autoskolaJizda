@@ -107,7 +107,15 @@ export function RevealLines({
   const reduce = useReducedMotion();
 
   if (reduce) {
-    return <span className={className}>{children}</span>;
+    return (
+      <span className={className}>
+        {children.map((line, i) => (
+          <span key={i} className="block">
+            {line}
+          </span>
+        ))}
+      </span>
+    );
   }
 
   return (

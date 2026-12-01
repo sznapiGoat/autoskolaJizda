@@ -14,9 +14,9 @@ const MAP_EMBED =
   "https://maps.google.com/maps?q=Auto%C5%A1kola+J%C3%ADzda+Rakovn%C3%ADk&output=embed&z=16&hl=cs";
 
 const HOURS = [
-  { day: "Pondělí – Čtvrtek", time: "7:30 – 16:30" },
-  { day: "Pátek", time: "7:30 – 15:00" },
-  { day: "Sobota – Neděle", time: "Dle dohody" },
+  { day: "Pondělí až čtvrtek", time: "7:30 - 16:30" },
+  { day: "Pátek", time: "7:30 - 15:00" },
+  { day: "Sobota a neděle", time: "Dle dohody" },
 ];
 
 export default function KontaktPage() {
@@ -26,10 +26,6 @@ export default function KontaktPage() {
       <section className="bg-white pt-24 pb-12" aria-labelledby="kontakt-heading">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn direction="up" className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 bg-[#f0fdf4] border border-[#bbf7d0] text-[#065f46] text-sm font-semibold px-3 py-1.5 rounded-full mb-6">
-              <Phone size={12} aria-hidden="true" />
-              VOLEJTE KDYKOLIV
-            </div>
             <h1
               id="kontakt-heading"
               className="text-4xl sm:text-5xl font-bold text-[#111827] tracking-tight leading-[1.1] mb-4"
@@ -175,7 +171,7 @@ export default function KontaktPage() {
               <FadeIn direction="right">
                 <div className="rounded-xl overflow-hidden border border-[#e5e7eb] shadow-sm h-[320px]">
                   <iframe
-                    title="Mapa — Autoškola Jízda, Rakovník"
+                    title="Mapa: Autoškola Jízda, Rakovník"
                     src={MAP_EMBED}
                     className="w-full h-full"
                     loading="lazy"
