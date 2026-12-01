@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import NativeLanguages from "@/components/sections/NativeLanguages";
 import { FadeIn } from "@/components/ui/FadeIn";
 
 export default function CorePathsSection() {
@@ -47,21 +46,32 @@ export default function CorePathsSection() {
             </Link>
           </FadeIn>
 
-          {/* Foreign-language teaching: the languages themselves are the visual */}
+          {/* Foreign-language teaching */}
           <FadeIn direction="up" delay={0.1} className="lg:col-span-5">
             <Link
               href="/exclusive"
-              className="group flex h-full flex-col rounded-2xl bg-[#064e3b] p-7 text-white transition-colors hover:bg-[#065f46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 sm:p-8"
+              className="group flex h-full flex-col overflow-hidden rounded-2xl bg-[#064e3b] text-white transition-colors hover:bg-[#065f46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2"
             >
-              <NativeLanguages className="mb-8" />
-              <h3 className="mb-3 text-2xl font-bold text-white">Výuka v&nbsp;cizím jazyce</h3>
-              <p className="flex-1 text-[0.9375rem] leading-relaxed text-[#d1fae5]">
-                Tlumočník je v&nbsp;ceně, od teorie přes jízdy až po zkoušku.
-              </p>
-              <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white">
-                Ceny a&nbsp;podmínky
-                <ArrowRight size={15} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
-              </span>
+              <div className="relative aspect-[16/9] overflow-hidden bg-[#065f46] lg:aspect-auto lg:h-[230px]">
+                <Image
+                  src="/images/stock-instruktor.jpg"
+                  alt="Instruktor provází žákyni za volantem během výcvikové jízdy"
+                  fill
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                  sizes="(max-width: 1024px) 100vw, 460px"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-7 sm:p-8">
+                <h3 className="mb-3 text-2xl font-bold text-white">Výuka v&nbsp;cizím jazyce</h3>
+                <p className="flex-1 text-[0.9375rem] leading-relaxed text-[#d1fae5]">
+                  Arabsky, vietnamsky, rusky, anglicky i&nbsp;čínsky. Tlumočník je v&nbsp;ceně,
+                  od teorie přes jízdy až po zkoušku.
+                </p>
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white">
+                  Ceny a&nbsp;podmínky
+                  <ArrowRight size={15} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </div>
             </Link>
           </FadeIn>
         </div>

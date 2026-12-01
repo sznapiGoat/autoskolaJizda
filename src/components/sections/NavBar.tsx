@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { m, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import { cn } from "@/lib/utils";
+import LogoMark from "@/components/ui/LogoMark";
 
 const NAV_LINKS = [
   { label: "Kurzy", href: "/kurzy" },
@@ -57,36 +57,29 @@ export default function NavBar() {
           <Link
             href="/"
             onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}
-            className="flex items-center gap-2 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] rounded-md"
+            className="group flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]"
             aria-label="Autoškola Jízda, domovská stránka"
           >
-            <m.div
-              whileHover={{ rotate: [0, -6, 6, -3, 3, 0] }}
-              transition={{ duration: 0.5, ease: "easeInOut" }}
+            <LogoMark
+              size={38}
+              primary={overHero ? "#ffffff" : "#0E7155"}
+              cutout={overHero ? "#0b1f17" : "#ffffff"}
               className="shrink-0"
-            >
-              <Image
-                src="/images/jizdalogo.svg"
-                alt=""
-                width={36}
-                height={36}
-                priority
-                aria-hidden="true"
-                className={cn("transition-[filter] duration-300", overHero && "brightness-0 invert")}
-              />
-            </m.div>
-            <span className="flex flex-col leading-none text-left">
+            />
+            {/* Wordmark set like the official logo: light "Autoškola", bold "Jízda" */}
+            <span className="flex flex-col text-left leading-none">
               <span
                 className={cn(
-                  "text-[15px] font-bold tracking-tight transition-colors",
-                  overHero ? "text-white" : "text-[#111827] group-hover:text-[#047857]"
+                  "text-[17px] tracking-tight transition-colors",
+                  overHero ? "text-white" : "text-[#0E7155]"
                 )}
               >
-                Autoškola Jízda
+                <span className="font-light">Autoškola</span>{" "}
+                <span className="font-bold">Jízda</span>
               </span>
               <span
                 className={cn(
-                  "text-[11px] font-normal tracking-wide transition-colors",
+                  "mt-1 text-[11px] font-medium tracking-wide transition-colors",
                   overHero ? "text-white/75" : "text-[#6b7280]"
                 )}
               >

@@ -19,8 +19,8 @@ export default function ApproachSection() {
           <FadeIn direction="left" className="relative">
             <div className="relative overflow-hidden rounded-2xl">
               <Image
-                src="/images/stock-instruktor.jpg"
-                alt="Instruktor autoškoly trpělivě provází žákyni za volantem během výcvikové jízdy"
+                src="/images/stock-zacatek.jpg"
+                alt="Usměvavá žákyně autoškoly za volantem během výcvikové jízdy"
                 width={1600}
                 height={1067}
                 className="w-full h-auto object-cover"

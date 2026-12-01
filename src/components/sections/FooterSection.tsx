@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LogoMark from "@/components/ui/LogoMark";
 import { Phone, Mail } from "lucide-react";
 import { SITE } from "@/lib/data";
 
@@ -24,7 +25,12 @@ export default function FooterSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <p className="text-xl font-bold tracking-tight text-white">Autoškola Jízda</p>
+            <p className="flex items-center gap-2.5 text-xl tracking-tight text-white">
+              <LogoMark size={40} primary="#ffffff" cutout="#111827" />
+              <span>
+                <span className="font-light">Autoškola</span> <span className="font-bold">Jízda</span>
+              </span>
+            </p>
             <p className="text-sm text-gray-400 mt-1">{SITE.address}, {SITE.city}</p>
             <div className="mt-5 flex flex-col gap-2.5">
               <a
